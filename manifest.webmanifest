@@ -1,0 +1,31 @@
+{
+  "name": "星球闯关 · 沪教版英语七上",
+  "short_name": "星球闯关",
+  "description": "沪教版（五四学制）七年级上册英语知识闯关游戏：知识卡、答题、错题本、期末模拟考，离线可用。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#060a1c",
+  "background_color": "#060a1c",
+  "lang": "zh-CN",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    {
+      "name": "期末模拟考",
+      "short_name": "模拟考",
+      "url": "./index.html#exam",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "错题本",
+      "short_name": "错题本",
+      "url": "./index.html#mistakes",
+      "icons": [{ "src": "icon-192.png", "sizes": "192x192" }]
+    }
+  ]
+}
