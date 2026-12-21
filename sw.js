@@ -1,7 +1,7 @@
 // 星球闯关 PWA Service Worker
 // 更新页面内容时：修改下面的 CACHE 版本号（v1 -> v2），用户下次打开自动换新
 const APP_NAME = 'star-quiz';
-const CACHE = `${APP_NAME}-v1`;
+const CACHE = `${APP_NAME}-v5`;
 const ASSETS = [
   './',
   './index.html',

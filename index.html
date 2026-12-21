@@ -4,18 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <meta name="theme-color" content="#060a1c">
-<link rel="manifest" href="./manifest.webmanifest">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="星球闯关">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <title>星球闯关 · 英语教材知识闯关</title>
 <style>
-@media all and (display-mode: standalone){
-  body{user-select:none;-webkit-user-select:none}
-}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{height:100%}
 body{
@@ -244,6 +240,21 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 .qspeak{margin-top:14px;display:flex;align-items:center;gap:9px}
 .qspeak .hint{font-size:11.5px;color:#7f8db4}
 
+/* 手打题提示条（中文释义 / 词原形 / 词性 / 首字母等） */
+.tiphint{
+  margin-top:12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;
+  padding:11px 13px;border-radius:12px;
+  background:rgba(41,200,168,.10);border:1px solid rgba(41,200,168,.24);
+}
+.tiphint .tp-tag{
+  flex:0 0 auto;font-size:10.5px;letter-spacing:.04em;color:#7fe6cb;
+  padding:2px 7px;border-radius:6px;background:rgba(41,200,168,.16);
+  border:1px solid rgba(41,200,168,.3);
+}
+.tiphint .tp-main{font-size:14px;color:#dbe6ff;line-height:1.5}
+.tiphint .tp-main b{color:#8ec5ff;font-weight:600}
+.tiphint .tp-extra{font-size:11.5px;color:#8fa0c8;line-height:1.5}
+
 .opts{display:flex;flex-direction:column;gap:9px;margin-top:16px}
 .opt{
   width:100%;min-height:50px;padding:13px 15px;border-radius:13px;text-align:left;
@@ -388,10 +399,251 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
   .opt{font-size:14px}
   .hero h1{font-size:26px}
 }
+
+/* ---- 第一批升级样式 ---- */
+.typein{
+  width:100%; box-sizing:border-box; min-height:50px;
+  border-radius:14px; padding:12px 16px; font-size:18px;
+  background:rgba(0,0,0,.32); color:#eef3ff;
+  border:1.5px solid rgba(255,255,255,.18); outline:none;
+  font-family:inherit;
+}
+.typein::placeholder{ color:#5f6d92; font-size:14px }
+.typein:focus{ border-color:rgba(91,140,255,.65); background:rgba(0,0,0,.42) }
+.typein.shake{ animation:shakeX .4s }
+@keyframes shakeX{ 0%,100%{transform:translateX(0)} 25%{transform:translateX(-5px)} 75%{transform:translateX(5px)} }
+.emptytip{ color:#ffcc66; font-size:13px; margin-bottom:6px; animation:shakeX .4s }
+.hotword{ background:rgba(255,204,102,.16); border:1px solid rgba(255,204,102,.5); color:#ffcc66; border-radius:10px; padding:5px 10px; font-size:14px; box-shadow:0 0 0 1px rgba(255,204,102,.08), 0 2px 8px rgba(255,204,102,.06) }
+.hotword i{ font-style:normal; opacity:.7; margin-left:4px; font-size:12px }
+.qspeak{ margin-top:2px }
+.readcard{ }
+.readsent{
+  font-size:19px; line-height:1.6; color:#eef3ff;
+  background:rgba(0,0,0,.26); border:1px solid rgba(255,255,255,.12);
+  border-radius:14px; padding:16px 14px; margin-bottom:12px;
+}
+.reczone{ margin-top:4px }
+.recbtn{
+  width:100%; min-height:56px; border-radius:16px;
+  background:rgba(255,107,129,.13); border:1.5px solid rgba(255,107,129,.4);
+  color:#ffc7cf; font-size:16px; display:flex; align-items:center; justify-content:center; gap:10px;
+}
+.recdot{
+  width:12px; height:12px; border-radius:50%; background:#ff6b81; display:inline-block;
+}
+.recbtn.recording{ background:rgba(255,107,129,.28); border-color:#ff6b81; color:#fff }
+.reczone.live .recdot{ animation:pulse 1s infinite }
+@keyframes pulse{ 0%,100%{opacity:.4; transform:scale(1)} 50%{opacity:1; transform:scale(1.3)} }
+.recinfo{ color:#8fa0c8; font-size:13px; text-align:center; margin-top:8px; min-height:18px }
+
+/* ===== 第二批新增样式：词卡扩展 / 单词本 / 新题型 ===== */
+.kword{margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed rgba(255,255,255,.07)}
+.kword:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.kword .kwline{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.kword .kwline .kw{font-size:16px;font-weight:600;color:#e9edff}
+.kword .kwline .kph{font-size:12px;color:#8fa0c8}
+.kword .kwline .kcn{font-size:12.5px;color:#a9b6da;margin-left:auto;text-align:right}
+.kword .kforms{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.kword .ktag{font-size:11px;padding:2px 8px;border-radius:20px;
+  background:rgba(91,140,255,.14);border:1px solid rgba(91,140,255,.3);color:#a8c6ff;letter-spacing:.02em}
+.kword .ktag i{font-style:normal;color:#7f90bb;margin-right:3px}
+.kword .kpat{margin-top:6px;font-size:12.5px;color:#c7d2ee;line-height:1.6}
+.kword .kpat .kpat-i{padding:2px 0}
+.kword .kpat .kpat-i::before{content:'·';color:#5b8cff;margin-right:5px}
+.kword .kex{margin-top:6px;font-size:12.5px;color:#9fb0d8;line-height:1.6;
+  padding-left:9px;border-left:2px solid rgba(41,200,168,.4)}
+.kword .kmix{margin-top:6px;font-size:12px;color:#ffcc99;line-height:1.55;
+  background:rgba(255,204,102,.08);border-radius:8px;padding:6px 9px}
+
+/* 单词本 */
+.wb-barrow{position:relative}
+.wb-barrow::after{content:'';position:absolute;top:0;right:0;width:26px;height:100%;pointer-events:none;
+  background:linear-gradient(to right,rgba(10,14,30,0),rgba(10,14,30,.9));border-radius:0 8px 8px 0;
+  opacity:1;transition:opacity .2s}
+.wb-barrow.at-end::after{opacity:0}
+.wb-bar{display:flex;gap:7px;overflow-x:auto;padding:2px 0 12px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wb-bar::-webkit-scrollbar{display:none}
+.wb-chip{flex:0 0 auto;padding:7px 13px;border-radius:20px;font-size:12px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#9fb0d8;white-space:nowrap}
+.wb-chip.on{background:rgba(91,140,255,.2);border-color:rgba(91,140,255,.5);color:#cfe0ff}
+.wb-search{width:100%;box-sizing:border-box;padding:11px 14px;margin-bottom:12px;border-radius:14px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);color:#e9edff;font-size:15px}
+.wb-search::placeholder{color:#5f6d92}
+.wb-count{font-size:11.5px;color:#8fa0c8;margin-bottom:10px;letter-spacing:.03em}
+.wb-empty{padding:30px 0;text-align:center;color:#7f90bb;font-size:13px}
+
+/* 新题型：词形变换 */
+.wordform-card{display:flex;align-items:center;justify-content:center;gap:12px;
+  padding:20px 12px;margin-bottom:12px;border-radius:16px;
+  background:linear-gradient(140deg,rgba(91,140,255,.13),rgba(91,140,255,.04));
+  border:1px solid rgba(91,140,255,.25)}
+.wordform-card .wf-base{font-size:22px;font-weight:600;color:#e9edff}
+.wordform-card .wf-arrow{font-size:16px;color:#5b8cff}
+.wordform-card .wf-blank{min-width:74px;padding:0 10px;border-bottom:2px solid #5b8cff;
+  text-align:center;font-size:17px;color:#8ec5ff;font-weight:600;height:30px;line-height:30px}
+.wf-label{font-size:12.5px;color:#a9b6da;text-align:center;margin-bottom:14px}
+
+/* 新题型：搭配补全 */
+.pat-sent{font-size:16.5px;line-height:1.85;color:#e9edff;text-align:center;
+  padding:18px 14px;border-radius:16px;margin-bottom:6px;
+  background:linear-gradient(140deg,rgba(41,200,168,.1),rgba(41,200,168,.03));
+  border:1px solid rgba(41,200,168,.22)}
+.pat-sent .pblank{display:inline-block;min-width:66px;margin:0 4px;text-align:center;
+  color:#7fe6c8;font-weight:600;letter-spacing:.08em;
+  border-bottom:2px solid #29c8a8;background:rgba(41,200,168,.1);border-radius:4px 4px 0 0}
+.pat-cn{font-size:12.5px;color:#8fa0c8;text-align:center;margin-bottom:16px}
+
+/* ---------- AI 出题工作台 ---------- */
+.ai-step{
+  display:flex;align-items:center;gap:9px;margin:16px 0 10px;
+  font-size:12px;letter-spacing:.05em;color:#9fb4e0;
+}
+.ai-step i{
+  flex:0 0 auto;width:19px;height:19px;border-radius:50%;font-style:normal;
+  display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;
+  background:rgba(91,140,255,.2);border:1px solid rgba(91,140,255,.45);color:#b8d0ff;
+}
+.ai-area{
+  width:100%;box-sizing:border-box;border-radius:14px;padding:12px 13px;
+  background:rgba(0,0,0,.26);color:#dbe4fa;border:1px solid rgba(255,255,255,.14);
+  font-family:var(--font);font-size:13px;line-height:1.62;resize:none;
+}
+.ai-area::placeholder{color:#5f6d92}
+.ai-area.mono{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;line-height:1.5}
+.ai-area:focus{outline:none;border-color:rgba(91,140,255,.55)}
+.ai-prompt{
+  background:rgba(0,0,0,.4);color:#c9d6f5;border-color:rgba(255,255,255,.1);
+  margin-top:10px;resize:none;
+}
+.ai-tools{display:flex;gap:9px;margin-top:10px}
+.ai-tools .primary{flex:1;min-height:46px;font-size:13.5px}
+.ai-msg{
+  margin-top:12px;padding:11px 13px;border-radius:12px;font-size:12.5px;line-height:1.65;
+  border:1px solid transparent;display:none;
+}
+.ai-msg.show{display:block}
+.ai-msg.ok{color:#a9e8d3;background:rgba(41,200,168,.1);border-color:rgba(41,200,168,.28)}
+.ai-msg.err{color:#ffa9b5;background:rgba(255,107,129,.1);border-color:rgba(255,107,129,.3)}
+.ai-msg.warn{color:#ffdca8;background:rgba(255,190,90,.1);border-color:rgba(255,190,90,.28)}
+.ai-msg b{color:#fff}
+.ai-msg ul{margin:6px 0 0;padding-left:18px}
+.ai-msg li{margin:3px 0;line-height:1.55}
+.ai-msg code{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;color:#8ec5ff}
+
+.ai-empty{
+  padding:26px 14px;text-align:center;color:#7f90bb;font-size:12.5px;line-height:1.8;
+  border-radius:14px;border:1px dashed rgba(255,255,255,.14);background:rgba(255,255,255,.03);
+}
+.ai-card{
+  border-radius:15px;padding:13px 14px;margin-bottom:10px;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+}
+.ai-card .ac-top{display:flex;align-items:flex-start;gap:10px}
+.ai-card .ac-name{flex:1;min-width:0;font-size:14.5px;font-weight:600;line-height:1.4;word-break:break-word}
+.ai-card .ac-meta{font-size:11px;color:#8fa0c8;margin-top:5px;line-height:1.6}
+.ai-card .ac-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:9px}
+.ai-card .ac-tag{
+  font-size:10.5px;padding:3px 8px;border-radius:7px;color:#a9c2f0;
+  background:rgba(91,140,255,.14);border:1px solid rgba(91,140,255,.28);
+}
+.ai-card .ac-act{display:flex;gap:8px;margin-top:11px}
+.ai-card .ac-act button{
+  flex:1;min-height:42px;border-radius:12px;font-size:12.5px;font-weight:600;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.13);color:#cfd9f2;
+}
+.ai-card .ac-act button.go{
+  background:linear-gradient(100deg,#4a7bff,#8f6bff);border-color:transparent;color:#fff;
+  box-shadow:0 6px 18px rgba(74,123,255,.28);flex:1.6;
+}
+.ai-card .ac-act button.del{flex:0 0 54px;color:#ff9aa7;border-color:rgba(255,107,129,.3)}
+.ai-card .ac-act button:active{transform:scale(.975)}
+.ai-note{
+  font-size:11.5px;line-height:1.8;color:#7f8db4;
+  border-radius:12px;padding:10px 12px;background:rgba(255,255,255,.035);
+  border:1px solid rgba(255,255,255,.06);margin-bottom:4px;
+}
+.ai-sel{
+  width:100%;box-sizing:border-box;min-height:44px;padding:0 12px;border-radius:12px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);
+  color:#dbe4fa;font-size:13px;font-family:var(--font);
+}
+.ai-sel:focus{outline:none;border-color:rgba(91,140,255,.55)}
+.ai-sel option{background:#1b2236;color:#dbe4fa}
+.ai-name{
+  width:100%;box-sizing:border-box;min-height:44px;padding:0 13px;border-radius:12px;
+  background:rgba(0,0,0,.26);color:#dbe4fa;border:1px solid rgba(255,255,255,.14);
+  font-size:13.5px;font-family:var(--font);
+}
+.ai-name::placeholder{color:#5f6d92}
+.ai-name:focus{outline:none;border-color:rgba(91,140,255,.55)}
+.ai-portal{
+  display:flex;align-items:center;gap:11px;margin-top:2px;padding:12px 13px;
+  border-radius:14px;text-decoration:none;
+  background:linear-gradient(100deg,rgba(91,140,255,.16),rgba(143,107,255,.14));
+  border:1px solid rgba(91,140,255,.34);box-shadow:0 6px 20px rgba(74,123,255,.14);
+}
+.ai-portal:active{transform:scale(.985)}
+.ai-portal .ap-ico{
+  flex:0 0 auto;width:36px;height:36px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(145deg,#5b8cff,#8f6bff);color:#fff;
+  font-size:17px;font-weight:700;font-family:var(--font);
+}
+.ai-portal .ap-txt{flex:1;min-width:0}
+.ai-portal .ap-txt b{display:block;font-size:13.5px;color:#eaf0ff;line-height:1.35}
+.ai-portal .ap-txt i{display:block;font-style:normal;font-size:11px;color:#93a6cd;line-height:1.5;margin-top:3px}
+.ai-portal .ap-go{flex:0 0 auto;color:#8fa8d8;font-size:19px;line-height:1}
+.ai-msg .ai-force{
+  width:auto;min-height:0;margin-top:10px;padding:10px 14px;border-radius:11px;
+  background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);
+  color:#cfd9f2;font-size:12.5px;font-weight:600;
+}
+
+/* ===== PWA：添加到桌面引导条 ===== */
+body.tip-on #app{padding-bottom:calc(88px + env(safe-area-inset-bottom));}
+.install-tip{
+  position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));
+  z-index:70;display:none;align-items:center;gap:10px;
+  background:rgba(16,24,52,.96);border:1px solid rgba(91,140,255,.32);border-radius:14px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);padding:11px 12px;
+  animation:tipIn .26s ease;backdrop-filter:blur(10px);
+}
+@keyframes tipIn{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.install-tip.show{display:flex;}
+.install-tip .it-ico{
+  width:38px;height:38px;border-radius:11px;flex:none;
+  background:linear-gradient(145deg,#5b8cff,#29c8a8);color:#fff;
+  display:flex;align-items:center;justify-content:center;font-size:19px;
+}
+.install-tip .it-txt{flex:1;min-width:0;}
+.install-tip .it-t{font-size:13px;font-weight:600;line-height:1.3;color:#e9edff;}
+.install-tip .it-s{font-size:11.5px;color:#8fa0c8;line-height:1.35;margin-top:2px;}
+.install-tip .it-go{
+  flex:none;border:0;background:linear-gradient(135deg,#5b8cff,#3b6fe0);color:#fff;
+  font-size:12.5px;font-weight:600;padding:8px 12px;border-radius:10px;
+  cursor:pointer;font-family:inherit;
+}
+.install-tip .it-close{
+  flex:none;width:26px;height:26px;border:0;background:transparent;color:#7f8db4;
+  font-size:17px;line-height:1;cursor:pointer;border-radius:8px;font-family:inherit;
+}
+.install-tip .it-close:active{background:rgba(255,255,255,.08);}
 </style>
 </head>
 <body>
 <div id="stars"></div>
+
+<!-- PWA 安装引导条 -->
+<div class="install-tip" id="installTip">
+  <div class="it-ico">🚀</div>
+  <div class="it-txt">
+    <div class="it-t" id="itTitle">把它装到手机桌面</div>
+    <div class="it-s" id="itSub">像 App 一样一键打开，断网也能用</div>
+  </div>
+  <button class="it-go" id="itGo">安装</button>
+  <button class="it-close" id="itClose" aria-label="关闭">×</button>
+</div>
+
 <div id="app">
   <header id="topbar">
     <button id="backBtn" aria-label="返回">‹</button>
@@ -422,6 +674,8 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
     <button class="primary warm" id="toExam" style="margin:14px 0 8px">期末模拟考 · 全册 30 题</button>
     <button class="primary ghost" id="toExamHist" style="margin-top:6px">模拟考成绩趋势</button>
     <button class="primary ghost" id="toMistakes" style="margin-top:6px">错题本</button>
+    <button class="primary ghost" id="toWords" style="margin-top:6px">单词本 · 全册单词速查</button>
+    <button class="primary ghost" id="toAi" style="margin-top:6px">AI 练习 · 用自己的知识点出题</button>
     <div class="footnote">
       点星球 → 选登陆点 → 先看知识卡再答题。<br>
       答错会扣心，扣光本关要重来；连对能加分。<br>
@@ -466,6 +720,14 @@ button{font-family:inherit;font-size:inherit;color:inherit;background:none;borde
 
   <section id="screen-mistakes" class="screen">
     <div id="mistakeBody"></div>
+  </section>
+
+  <section id="screen-words" class="screen">
+    <div id="wordBody"></div>
+  </section>
+
+  <section id="screen-ai" class="screen">
+    <div id="aiBody"></div>
   </section>
 </div>
 
@@ -2679,6 +2941,172 @@ const BUILTIN = [
 }
 ];
 
+
+/* ================= 第二批升级：词条扩展数据库（词形变化/搭配/易混辨析） ================= */
+/* 依据《7A英语知识点》两份文档整理；导入包也可自带这些字段，引擎自动读取 */
+const WORD_EXTRA = {
+  /* Unit 1 */
+  'succeed': { forms:{ n:'success', adj:'successful' }, patterns:['succeed in doing sth. 成功做某事（in 后接动名词）'],
+    ex:'She succeeded in making a solar-powered device.', mix:'succeed in doing 中的 in 后必须接动名词，不能接 to do' },
+  'invent': { forms:{ n:'invention 发明', n2:'inventor 发明家' }, patterns:['invent new things 发明新事物'] },
+  'imagine': { forms:{ n:'imagination 想象力' }, patterns:['imagine doing sth. 想象做某事（接动名词，不接不定式）'] },
+  'impress': { forms:{ n:'impression 印象' }, patterns:['impress sb. 给某人留下印象'] },
+  'curious': { forms:{ n:'curiosity 好奇心' }, patterns:['be curious about 对……好奇'], ex:'I am curious about how the machine works.' },
+  'confident': { forms:{ n:'confidence 信心' }, patterns:['be confident in 对……有信心'] },
+  'separate': { patterns:['separate ... from ... 把……与……分开'] },
+  'creative': { forms:{ n:'creativity 创造力', v:'create' }, patterns:['creative thinking 创造性思维'] },
+  'challenge': { patterns:['face challenges 面对挑战', 'take up the challenge 迎接挑战'] },
+  'brave': { patterns:['be brave to do sth. 勇敢做某事', "It's brave of sb. to do 评价人的品质用 of"] },
+  'proud': { forms:{ n:'pride 自豪' }, patterns:['be proud of 为……骄傲'], ex:'We are proud of our group.', mix:'take pride in = be proud of，介词不同（in/of）' },
+  'pride': { forms:{ adj:'proud' }, patterns:['take pride in 为……自豪'] },
+  'power': { patterns:['power the world 为世界提供动力'], ex:'Solar energy powers the world.' },
+  'achieve': { forms:{ n:'achievement 成就' }, patterns:["achieve one's dream 实现梦想"] },
+  'improve': { patterns:['improve skills 提升技能'] },
+  'fail': { forms:{ n:'failure 失败', ant:'succeed' }, patterns:['fail to do 未能做某事'] },
+  'plan': { forms:{ past:'planned', ing:'planning' }, patterns:['plan to do 计划做某事'], mix:'重读闭音节双写 n' },
+  'prepare': { forms:{ n:'preparation 准备' }, patterns:['prepare for = get ready for 为……做准备', 'make preparations for 为……做准备'] },
+  'experience': { patterns:['past experience 过去的经历', 'have experience in 在……方面有经验'] },
+  'explain': { forms:{ n:'explanation 解释' }, patterns:['explain sth. to sb. 向某人解释某事'] },
+  'discuss': { forms:{ n:'discussion 讨论' }, patterns:['discuss sth. with sb. 和某人讨论某事', 'have a discussion with'] },
+  'matter': { patterns:["It doesn't matter. 没关系", 'as a matter of fact 事实上'] },
+  'aloud': { mix:'aloud（出声地）/ loud（响亮的）/ loudly（吵闹地）三词辨析' },
+  'impossible': { mix:'im- 前缀表否定：impossible / impolite；同类 un-/in-/dis-' },
+  'handle': { patterns:['handle problems 处理问题'] },
+  /* Unit 2 */
+  'deal': { forms:{ past:'dealt', pp:'dealt' }, patterns:['deal with 处理（= how to 处理用 how 提问）'], mix:'deal with 配 how，do with 配 what' },
+  'strong': { forms:{ n:'strength 力量' }, patterns:['strong mind 强大的内心'] },
+  'believe': { forms:{ n:'belief 信念' }, patterns:['believe in 信任，信仰'], ex:'You must have the belief that you can succeed.' },
+  'decide': { forms:{ n:'decision 决定' }, patterns:['decide to do', 'make a decision'] },
+  'deep': { forms:{ n:'depth 深度', adv:'deeply 深深地' }, ex:'I was deeply moved by the story.' },
+  'encourage': { forms:{ n:'encouragement 鼓励', adj:'encouraging 令人鼓舞的' }, patterns:['encourage sb. to do sth. 鼓励某人做某事'] },
+  'disappoint': { forms:{ n:'disappointment 失望', adj:'disappointed / disappointing' }, patterns:['be disappointed at 对……感到失望'],
+    mix:'-ed 修饰人的感受，-ing 修饰令人……的事物' },
+  'respond': { forms:{ n:'response 回应' }, patterns:['respond to 对……作出回应'] },
+  'fear': { patterns:['have a fear of 害怕', 'be afraid of 害怕'], mix:'fear 可作名词和动词，afraid 只作形容词' },
+  'sink': { forms:{ past:'sank', pp:'sunk' }, patterns:['sink-sank-sunk 不规则变化'] },
+  'breath': { forms:{ v:'breathe 呼吸' }, patterns:['take a deep breath 深呼吸', 'hold one\'s breath 屏住呼吸', 'out of breath 气喘吁吁'] },
+  'firmly': { forms:{ adj:'firm 坚定的' }, patterns:['speak firmly 坚定地说'] },
+  'honest': { forms:{ ant:'dishonest 不诚实的', n:'honesty 诚实', adv:'honestly' }, patterns:['to be honest 坦白说'] },
+  'teenager': { forms:{ adj:'teenage 青少年的' } },
+  'final': { forms:{ adv:'finally 最终' }, patterns:['in the final team list'] },
+  'competition': { forms:{ v:'compete 竞争', n2:'competitor 参赛者' }, patterns:['compete with sb. 与某人竞争', 'enter for a competition 报名参赛'] },
+  'coach': { patterns:['run into the coach 偶遇教练'] },
+  'design': { forms:{ n_person:'designer 设计师' }, patterns:['design a mascot 设计吉祥物'] },
+  'weak': { patterns:['be too weak to do 太虚弱而不能做'] },
+  'costume': { patterns:['in a funny costume 穿着滑稽服装'] },
+  'matter2': {},
+  /* Unit 3 */
+  'serve': { forms:{ n:'service 服务' }, patterns:['serve the people 为人民服务', 'public service jobs 公共服务行业'] },
+  'photograph': { forms:{ n_person:'photographer 摄影师' }, patterns:['take photographs 拍照'],
+    mix:'-er/-or/-ist/-ian 都是职业后缀：waiter / actor / artist / musician' },
+  'engineer': { patterns:['an experienced engineer 有经验的工程师'] },
+  'actor': { forms:{ f:'actress 女演员' }, patterns:['actor / actress 男演员/女演员'] },
+  'actress': { forms:{ m:'actor 男演员' } },
+  'designer': { forms:{ v:'design' }, mix:'-er 表职业：designer / waiter / worker；-ist：artist / pianist' },
+  'education': { forms:{ adj:'educational 教育的', v:'educate' }, patterns:['education background 教育背景'] },
+  'deliver': { forms:{ n:'delivery 运送、投递' }, patterns:['deliver lunchboxes 送午餐'] },
+  'exactly': { forms:{ adj:'exact 确切的' }, patterns:['at exactly 12:30 在整整 12:30'] },
+  'career': { patterns:['career guidance 职业指导', 'a job interview 求职面试'] },
+  'practical': { patterns:['practical skills 实用技能', 'Practice makes perfect 熟能生巧'] },
+  'artistic': { forms:{ n:'art 艺术', n_person:'artist 艺术家' } },
+  'customer': { patterns:['serve customers 服务顾客'], mix:'customer 顾客 / custom 风俗 / customs 海关' },
+  'fireman': { forms:{ pl:'firemen' }, mix:'man → men 不规则复数：fireman/firemen' },
+  'biology': { patterns:['biology teacher 生物老师'] },
+  'role': { patterns:['play an important role in 在……中起重要作用', 'play the role of 扮演……的角色'] },
+  'scene': { forms:{ adj:'scenic 风景优美的', n2:'scenery 风景（总称）' }, patterns:['in different scenes 在不同场景中'],
+    mix:'scene（一幕场景）/ scenery（自然风景）/ view（视野里的景色）' },
+  'audience': { patterns:['An actor entertains audiences. 演员娱乐观众'] },
+  'pride2': {},
+  /* Unit 4 */
+  'connect': { forms:{ n:'connection 连接' }, patterns:['be connected to/with 与……连接', 'connect A with B 把 A 和 B 连起来'] },
+  'control': { forms:{ past:'controlled', pp:'controlled' }, patterns:['under control 得到控制', 'lose control 失去控制'], mix:'重读闭音节双写 l' },
+  'invent2': {},
+  'convenient': { forms:{ n:'convenience 便利' }, patterns:['make our life convenient 使我们的生活便利'] },
+  'instruct': { forms:{ n:'instruction 说明' }, patterns:['follow the instructions 按说明操作'] },
+  'remind': { patterns:['remind sb. of sth. 提醒某人某事', 'remind sb. to do 提醒某人做某事'] },
+  'comfortable': { forms:{ adv:'comfortably 舒适地', n:'comfort 安慰' }, patterns:['a comfortable sofa'] },
+  'opinion': { patterns:['in my opinion 在我看来'] },
+  'advantage': { forms:{ ant:'disadvantage 劣势' }, patterns:['the advantage of ……的优势'] },
+  'disadvantage': { forms:{ ant:'advantage' } },
+  'invention': { forms:{ v:'invent' }, patterns:['a great invention 伟大的发明'] },
+  'safety': { forms:{ adj:'safe 安全的', adv:'safely' }, patterns:['safety first 安全第一'] },
+  'automatically': { forms:{ adj:'automatic 自动的' } },
+  'pollute': { forms:{ n:'pollution 污染' }, patterns:['air pollution 空气污染'] },
+  'protect': { forms:{ n:'protection 保护' }, patterns:['protect sb. from sth. 保护某人免受……'] },
+  'waste': { patterns:['waste time doing 浪费时间做', 'a waste of time 浪费时间'] },
+  'recycle': { patterns:['recycle waste 回收废物'] },
+  'century': { patterns:['in the 21st century 在 21 世纪'] },
+  'online': { patterns:['shop online 网上购物'] },
+  'housework': { mix:'housework（家务，不可数）不能加 s / homework 同理' },
+  /* Unit 5 */
+  'recommend': { forms:{ n:'recommendation 推荐' }, patterns:['recommend doing sth. 推荐做某事', 'recommend sth. to sb. 向某人推荐某物'],
+    ex:'He recommends watching this film.', mix:'recommend 后接动名词，不接 sb. to do' },
+  'influence': { patterns:['have an influence on 对……有影响'], ex:'My grandpa had a strong influence on my childhood.' },
+  'classic': { patterns:['classic Chinese animations 中国经典动画'], mix:'classic（经典的）/ classical（古典的）' },
+  'successful': { forms:{ n:'success 成功', v:'succeed' }, patterns:['a successful film 一部成功的电影', 'succeed in doing 成功做某事'] },
+  'review': { patterns:['read film reviews 看影评', 'review lessons 复习功课'], mix:'re- 前缀表示“再次”：review / reread / rewrite' },
+  'attract': { forms:{ n:'attraction 吸引力', adj:'attractive 吸引人的' }, patterns:['attract tourists 吸引游客'] },
+  'describe': { forms:{ n:'description 描述' }, patterns:['describe ... as ... 把……描述为……'] },
+  'conclude': { forms:{ n:'conclusion 结论' }, patterns:['come to a conclusion 得出结论'] },
+  'edit': { forms:{ n_person:'editor 编辑' }, patterns:['edit a film 剪辑影片'] },
+  'introduce': { forms:{ n:'introduction 介绍' }, patterns:['introduce sth. to sb. 向某人介绍'] },
+  'explain2': {},
+  'unhappy': { mix:'un- 前缀表否定：unhappy / unfriendly / uninteresting' },
+  'dislike': { mix:'dis- 前缀表否定：dislike / dishonest / disappear' },
+  'director': { forms:{ v:'direct 导演' } },
+  'character': { patterns:['main character 主角', 'character design 角色设计'] },
+  'poster': { patterns:['a film poster 电影海报'] },
+  'award': { patterns:['win an award 获奖'] },
+  'subtitle': { patterns:['with/without subtitles 带/不带字幕'] },
+  /* Unit 6 */
+  'environment': { forms:{ adj:'environmental 环境的' }, patterns:['protect the environment 保护环境', 'environmental protection 环境保护'] },
+  'tourist': { forms:{ n:'tourism 旅游业' }, patterns:['attract tourists 吸引游客'] },
+  'length': { forms:{ adj:'long', v:'lengthen 加长' }, patterns:['in length 在长度上', 'the total length 总长'],
+    mix:'长度 length / 高度 height / 深度 depth：度量表达数字+单位+形/名' },
+  'peak': { patterns:['reach the peak 登顶', 'at the peak of 在……的顶峰'] },
+  'ancient': { patterns:['ancient buildings 古建筑'], mix:'ancient（古老的、年代的）/ old（老的、旧的）' },
+  'landscape': { patterns:['natural landscape 自然景观'] },
+  'pollution2': {},
+  'population': { patterns:['a population of ……的人口', "What's the population of ...? 问人口用 what"],
+    mix:'population 常作单数：The population is large.' },
+  'hometown': { patterns:['in my hometown 在我的家乡'] },
+  'breathtaking': { mix:'“美得令人屏息”，来自 take your breath away' },
+  'scenery': { mix:'scenery 风景（不可数），不能说 a scenery；可数用 a view / a scene' },
+  'waterfall': { patterns:['a waterfall 一个瀑布（可数）'] },
+  'kilometre': { mix:'metre（米）/ kilometre（千米），度量表达用数字+单位+形容词' },
+  'waste2': {},
+  'protect2': {},
+  /* Starter */
+  'volunteer': { forms:{ n:'volunteer 志愿者', v:'volunteer to do 自愿做' }, patterns:['volunteer to help 自愿帮忙'] },
+  'benefit': { patterns:['the benefits of ……的好处', 'benefit from 从……获益'] },
+  'magazine': { patterns:['read magazines 看杂志'], mix:'magazine（杂志）/ dictionary（词典）/ newspaper（报纸）' },
+  'feeling': { forms:{ v:'feel' }, patterns:['hurt one\'s feelings 伤害某人的感情'] },
+  'test': { patterns:['take a test 参加考试', 'pass the test 通过考试'] },
+  'club': { patterns:['join a club 加入俱乐部'] },
+  'improve2': {},
+  'direction': { forms:{ v:'direct' }, patterns:['in the direction of 朝……方向'] },
+  'style': { patterns:['in style 时尚的', 'learning style 学习风格'] },
+  'official': { patterns:['official language 官方语言'], mix:'official（官方的、正式的，形容词）/ officer（官员、警官，名词）易混' },
+  'language': { patterns:['a foreign language 一门外语'] }
+};
+/* 删除占位词条 */
+Object.keys(WORD_EXTRA).forEach(k=>{ if(k.endsWith('2') && !WORD_EXTRA[k].forms && !WORD_EXTRA[k].patterns) delete WORD_EXTRA[k]; });
+
+/* 取词条扩展信息：优先取词条自带字段（w 扩展卡），其次查 WORD_EXTRA 全册库 */
+function getWordInfo(wObj){
+  if(!wObj) return null;
+  const extra = WORD_EXTRA[wObj.w] || null;
+  const info = {};
+  if(wObj.forms) info.forms = wObj.forms;
+  else if(extra && extra.forms) info.forms = extra.forms;
+  if(wObj.patterns) info.patterns = wObj.patterns;
+  else if(extra && extra.patterns) info.patterns = extra.patterns;
+  if(wObj.ex) info.ex = wObj.ex;
+  else if(extra && extra.ex) info.ex = extra.ex;
+  if(wObj.mix) info.mix = wObj.mix;
+  else if(extra && extra.mix) info.mix = extra.mix;
+  return (Object.keys(info).length ? info : null);
+}
 /* ================= 工具 ================= */
 const $ = s => document.querySelector(s);
 
@@ -2759,8 +3187,8 @@ function speak(text){
 })();
 
 /* ================= 屏幕切换 ================= */
-const SCREENS = ['shelf','map','levels','card','quiz','result','mistakes','lib','exam','examhist'];
-const TITLES = { shelf:'我的书架', levels:'登陆点', card:'知识卡', quiz:'闯关中', result:'结算', mistakes:'错题本', lib:'教材管理', exam:'期末模拟考', examhist:'模拟考成绩' };
+const SCREENS = ['shelf','map','levels','card','quiz','result','mistakes','words','lib','exam','examhist','ai'];
+const TITLES = { shelf:'我的书架', levels:'登陆点', card:'知识卡', quiz:'闯关中', result:'结算', mistakes:'错题本', words:'单词本', lib:'教材管理', exam:'期末模拟考', examhist:'模拟考成绩', ai:'AI 练习' };
 let screenStack = [];
 
 function show(name, opts){
@@ -2878,8 +3306,47 @@ function packSummary(pk){
   return `${pk.meta.grade||''}${pk.meta.term||''} · ${pk.planets.length} 星球 · ${st.levels} 关 · ${st.max} 星`;
 }
 
+/* 单题校验：教材导入与 AI 题库共用。返回问题描述字符串，无问题返回 null */
+function validateQuestion(q, tag){
+  tag = tag || '题目';
+  if(!q || typeof q !== 'object') return tag + '不是有效的题目对象。';
+  if(!q.t) return tag + '缺少题型 t。';
+  if(q.t === 'choice' || q.t === 'listen'){
+    if(!Array.isArray(q.opts) || q.opts.length < 2) return tag + '的 opts 至少要有 2 个选项。';
+    if(typeof q.a !== 'number' || q.a < 0 || q.a >= q.opts.length) return tag + '的正确答案 a 超出范围。';
+    if(q.t === 'listen' && !q.say) return tag + '缺少 say（朗读内容）。';
+  } else if(q.t === 'spell'){
+    if(!q.answer) return tag + '缺少 answer。';
+    if(q.sub && q.sub !== 'cn2en' && q.sub !== 'listen2en') return tag + '的 sub 只能是 cn2en 或 listen2en。';
+  } else if(q.t === 'order'){
+    if(!Array.isArray(q.words) || !q.words.length || !q.answer) return tag + '缺少 words 或 answer。';
+  } else if(q.t === 'match'){
+    if(!Array.isArray(q.pairs) || !q.pairs.length) return tag + '缺少 pairs。';
+    for(let i=0;i<q.pairs.length;i++){
+      const p = q.pairs[i];
+      if(!Array.isArray(p) || p.length < 2 || !p[0] || !p[1]) return tag + '的第 ' + (i+1) + ' 组配对不是「左, 右」两项。';
+    }
+  } else if(q.t === 'fill'){
+    if(!q.sent || typeof q.sent !== 'string') return tag + '缺少 sent（填空句）。';
+    if(!q.answer) return tag + '缺少 answer。';
+    if(q.sent.indexOf('___') < 0) return tag + '的 sent 里要用 ___ 标出空格位置。';
+  } else if(q.t === 'read'){
+    if(!q.sent || typeof q.sent !== 'string') return tag + '缺少 sent（跟读句）。';
+  } else if(q.t === 'form'){
+    if(!q.base || !q.answer) return tag + '缺少 base 或 answer。';
+  } else if(q.t === 'patfill'){
+    if(!q.sent || !q.answer) return tag + '缺少 sent 或 answer。';
+    if(String(q.sent).indexOf('___') < 0) return tag + '的 sent 里要用 ___ 标出空格位置。';
+  } else {
+    return tag + '的题型 t 不支持：' + q.t + '（可用 choice / listen / spell / order / match / fill / read / form / patfill）。';
+  }
+  if(!q.q) return tag + '缺少题干 q。';
+  return null;
+}
+
 function validatePack(obj){
   if(!obj || typeof obj !== 'object') return '文件内容不是有效的 JSON 对象。';
+  /* 词条可额外带 forms / patterns / ex / mix 字段（词形变化、固定搭配、例句、易混辨析），可选、缺省自动隐藏 */
   const meta = obj.meta;
   if(!meta || !meta.id || !meta.title) return '缺少 meta.id 或 meta.title（教材包必须有编号和书名）。';
   if(!Array.isArray(obj.planets) || !obj.planets.length) return '缺少 planets 数组，或星球列表为空。';
@@ -2893,22 +3360,8 @@ function validatePack(obj){
       if(!lv.name) return `星球「${pl.name}」第 ${j+1} 关缺少 name。`;
       if(!Array.isArray(lv.questions) || !lv.questions.length) return `关卡「${lv.name}」没有题目。`;
       for(let k=0;k<lv.questions.length;k++){
-        const q = lv.questions[k];
-        const tag = `关卡「${lv.name}」第 ${k+1} 题`;
-        if(!q.t) return tag + '缺少题型 t。';
-        if(q.t === 'choice' || q.t === 'listen'){
-          if(!Array.isArray(q.opts) || q.opts.length < 2) return tag + '的 opts 至少要有 2 个选项。';
-          if(typeof q.a !== 'number' || q.a < 0 || q.a >= q.opts.length) return tag + '的正确答案 a 超出范围。';
-        } else if(q.t === 'spell'){
-          if(!q.answer) return tag + '缺少 answer。';
-        } else if(q.t === 'order'){
-          if(!Array.isArray(q.words) || !q.words.length || !q.answer) return tag + '缺少 words 或 answer。';
-        } else if(q.t === 'match'){
-          if(!Array.isArray(q.pairs) || !q.pairs.length) return tag + '缺少 pairs。';
-        } else {
-          return tag + '的题型 t 不支持：' + q.t + '（可用 choice / listen / spell / order / match）。';
-        }
-        if(!q.q) return tag + '缺少题干 q。';
+        const err = validateQuestion(lv.questions[k], `关卡「${lv.name}」第 ${k+1} 题`);
+        if(err) return err;
       }
     }
   }
@@ -3111,17 +3564,12 @@ let curPlanet = null, curLevel = null, curMode = 'challenge';
 
 function openCard(planet, level){
   curPlanet = planet; curLevel = level;
-  const c = level.card;
-  let html = `<div class="tipbox">${c.tip}</div>`;
+  const c = level.card || {};
+  let html = c.tip ? `<div class="tipbox">${c.tip}</div>` : '';
 
   if(c.words && c.words.length){
     html += `<div class="kpanel"><h3>本关单词</h3>
-      ${c.words.map(w=>`<div class="krow">
-        <span class="kw">${w.w}</span>
-        <span class="kph">${w.p||''}</span>
-        <button class="spk" data-say="${w.w}">🔊</button>
-        <span class="kcn">${w.c}</span>
-      </div>`).join('')}
+      ${c.words.map(w=>wordBlockHtml(w)).join('')}
     </div>`;
   }
   if(c.phrases && c.phrases.length){
@@ -3152,8 +3600,9 @@ function openCard(planet, level){
       </button>
     </div>
   </div>
-  <button class="primary" id="startQuiz" style="margin-top:2px">开始闯关 · ${level.questions.length} 题</button>
-  <button class="primary ghost" id="readAll" style="margin-top:2px">🔊 朗读本关单词</button>`;
+  <button class="primary" id="startQuiz" style="margin-top:2px">开始闯关 · ${level.boss ? 15 : mixQuestions(level.questions, c.words).length} 题${level.boss ? ' · 限时 5 分钟' : ''}</button>
+  <button class="primary ghost" id="readAll" style="margin-top:2px">🔊 朗读本关单词</button>
+  <button class="primary ghost" id="toWordBook" style="margin-top:2px">📖 打开单词本</button>`;
 
   $('#cardBody').innerHTML = html;
   curMode = 'challenge';
@@ -3173,6 +3622,7 @@ function openCard(planet, level){
     if(!ws.length) return;
     speak(ws.join(', '));
   });
+  $('#toWordBook').addEventListener('click', renderWords);
 
   show('card', { title: level.name, right: level.code });
 }
@@ -3185,10 +3635,198 @@ const S = {
   buildSel:[], matchSel:null, matchDone:0, matchErr:false, examMark:{}
 };
 
+/* ================= 第一批升级：素材转换器 ================= */
+/* 判分容错：规范化用户输入 */
+function normalizeInput(s){
+  if(typeof s !== 'string') return '';
+  return s
+    .replace(/\uFF01/g,'!').replace(/\uFF1F/g,'?').replace(/\uFF0C/g,',')
+    .replace(/\u3002/g,'.').replace(/\uFF1B/g,';').replace(/\uFF1A/g,':')
+    .replace(/\u201C|\u201D/g,'"').replace(/\u2018|\u2019/g,"'")
+    .trim()
+    .replace(/\s+/g,' ')
+    .replace(/[.?!;]\s*$/,'')   /* 句末标点可省 */
+    .toLowerCase();
+}
+/* 手打判分：多答案任一命中即对 */
+function answerMatch(input, q){
+  const a = normalizeInput(input);
+  if(!a) return false;
+  const cands = [q.answer].concat(q.accept||[]).filter(Boolean);
+  return cands.some(x => normalizeInput(x) === a);
+}
+
+/* 从现有关卡选择题衍生手打填空（题干含 ___ 才行） */
+function deriveFill(q){
+  if(q.t !== 'choice' || !q.q.includes('___')) return null;
+  let sent = q.q.replace(/\s*这句话里应该填：\s*$/,'').replace(/\s*应该填：\s*$/,'').replace(/\s*应该填\s*$/,'');
+  if(!sent.includes('___')) return null;
+  return { t:'fill', q:'补全句子', sent, answer:q.opts[q.a], accept:[], exp:q.exp||'', _from:q.t };
+}
+/* 从拼写题衍生中译英（hint 是中文的） */
+function deriveCn2en(q){
+  if(q.t !== 'spell' || q.sub) return null;
+  if(!q.hint || !/[\u4e00-\u9fa5]/.test(q.hint)) return null;
+  return { t:'spell', sub:'cn2en', q:'根据中文写出单词', hint:q.hint, answer:q.answer, exp:q.exp||'', _from:q.t };
+}
+/* 从拼写题衍生听音写词（已有 spell 无 sub 且 hint 为中文，则听音版去掉提示） */
+function deriveListen2en(q){
+  if(q.t !== 'spell' || q.sub) return null;
+  if(!q.answer) return null;
+  return { t:'spell', sub:'listen2en', q:'听发音，写出单词', say:q.answer, answer:q.answer, exp:q.exp||'', _from:q.t };
+}
+/* 从 order 题衍生朗读跟读 */
+function deriveRead(q){
+  if(q.t !== 'order' || !q.answer) return null;
+  const sent = q.answer;
+  /* 取较长的实词作重点词，最多 3 个 */
+  const words = sent.replace(/[.,!?]/g,'').split(' ').filter(w=>w.length>4);
+  return { t:'read', q:'跟读这句话', sent,
+    focus: words.slice(0,3),
+    tip: q.exp || '', _from:q.t };
+}
+
+/* ================= 第二批升级：从词卡扩展数据派生新题型 ================= */
+/* forms 字段的键 → 中文标签（用于题干与知识卡展示） */
+const FORM_LABEL = {
+  n:'名词', adj:'形容词', adv:'副词', v:'动词', v3:'第三人称单数形式',
+  past:'过去式', pp:'过去分词', ing:'现在分词', pl:'复数形式',
+  ant:'反义词', n_person:'表示人的名词',
+  n2:'另一名词形式', m:'对应的男性名词', f:'对应的女性名词'
+};
+/* 出题时的取值优先顺序（n2 容易与 n 混淆，不参与出题） */
+const FORM_ORDER = ['n','adj','adv','v3','past','pp','ing','pl','ant','v','n_person'];
+
+/* 把 forms 里的值清洗成纯英文词：'inventor 发明家' → 'inventor' */
+function cleanFormVal(v){
+  if(v === undefined || v === null) return '';
+  let s = String(v).trim();
+  s = s.replace(/（[^）]*）/g,' ').replace(/\([^)]*\)/g,' ');
+  s = s.replace(/[\u4e00-\u9fa5，。、；：""''！？]/g,' ').trim();
+  const first = s.split(/\s+/).filter(Boolean)[0] || '';
+  return first.replace(/[.,;:!?]+$/,'');
+}
+
+/* 词形变换题：succeed --(名词)--> ? 答案 success */
+function deriveForm(wObj){
+  if(!wObj || !wObj.w) return null;
+  const info = getWordInfo(wObj);
+  if(!info || !info.forms) return null;
+  const base = String(wObj.w).trim();
+  for(let i=0;i<FORM_ORDER.length;i++){
+    const k = FORM_ORDER[i];
+    if(!info.forms[k]) continue;
+    const v = cleanFormVal(info.forms[k]);
+    if(!v) continue;
+    if(v.toLowerCase() === base.toLowerCase()) continue;   /* 与基础词一样的没意思 */
+    if(/\s/.test(v)) continue;                              /* 短语不出题 */
+    if(v.length < 2) continue;
+    return {
+      t:'form', q:'写出 ' + base + ' 的' + FORM_LABEL[k],
+      base, need:k, needLabel:FORM_LABEL[k],
+      answer:v, accept:[], word:base,
+      exp: base + ' → ' + v + '（' + FORM_LABEL[k] + '）', _from:'word'
+    };
+  }
+  return null;
+}
+
+/* 固定搭配里常见的可挖空虚词 */
+const PAT_PREPS = ['in','on','of','at','for','to','with','from','about','by','into','as','off','over'];
+
+/* 把 'succeed in doing sth. 成功做某事（in 后接动名词）' 拆成英文与中文两段 */
+function splitPattern(p){
+  const s = String(p || '').trim();
+  if(!s) return null;
+  if(s.indexOf('...') >= 0 || s.indexOf('…') >= 0) return null;   /* 省略号搭配跳过，挖空后太乱 */
+  const i = s.search(/[\u4e00-\u9fa5]/);
+  let en, cn;
+  if(i < 0){ en = s; cn = ''; }
+  else { en = s.slice(0, i).trim(); cn = s.slice(i).trim(); }
+  en = en.replace(/[（(].*$/,'').trim();
+  if(!en || !/[A-Za-z]/.test(en)) return null;
+  return { en, cn };
+}
+
+/* 搭配补全题：be curious ___ / 对……好奇 → 答案 about */
+function derivePatfill(wObj){
+  if(!wObj || !wObj.w) return null;
+  const info = getWordInfo(wObj);
+  if(!info || !info.patterns || !info.patterns.length) return null;
+  for(let n=0;n<info.patterns.length;n++){
+    const sp = splitPattern(info.patterns[n]);
+    if(!sp) continue;
+    const tokens = sp.en.split(/\s+/).filter(Boolean);
+    if(tokens.length < 2 || tokens.length > 7) continue;
+    let hit = -1, answer = '', alts = [];
+    for(let i=1;i<tokens.length;i++){
+      const raw = tokens[i].replace(/[.,;:!?]+$/,'');
+      /* 允许 to/with 这种写法：取第一个作答案，其余作可接受答案 */
+      const parts = raw.split('/').map(x=>x.replace(/[^A-Za-z']/g,'').toLowerCase()).filter(Boolean);
+      const firstPrep = parts.filter(p=>PAT_PREPS.indexOf(p) >= 0)[0];
+      if(!firstPrep) continue;
+      hit = i; answer = firstPrep;
+      alts = parts.filter(p=>p !== firstPrep && PAT_PREPS.indexOf(p) >= 0);
+      break;
+    }
+    if(hit < 0 || !answer) continue;
+    const shown = tokens.map((t,i)=> i === hit ? '___' : t).join(' ');
+    if(shown.indexOf('___') < 0) continue;
+    const hasAbbr = /\b(sth|sb)\b/.test(sp.en);
+    return {
+      t:'patfill', q:'补全搭配', word:wObj.w,
+      sent:shown, cn:sp.cn || '', answer, accept:alts,
+      abbr: hasAbbr,
+      exp: sp.en + (sp.cn ? ' · ' + sp.cn : ''), _from:'word'
+    };
+  }
+  return null;
+}
+/* 组卷时混入新题型：每关至多 2 道填空、1 道中译英、1 道听写、1 道词形变换、1 道搭配补全、1 道跟读 */
+function mixQuestions(questions, words){
+  const base = questions.filter(q=>!q._from);
+  const fills = [], cns = [], liss = [], reads = [], forms = [], pats = [];
+  const seenFill = new Set();
+  base.forEach(q=>{
+    const f = deriveFill(q);  if(f && !seenFill.has(f.sent)){ seenFill.add(f.sent); fills.push(f); }
+    const n = deriveCn2en(q); if(n) cns.push(n);
+    const l = deriveListen2en(q); if(l) liss.push(l);
+    const r = deriveRead(q); if(r) reads.push(r);
+  });
+  /* 词形变换、搭配补全从本关知识卡的单词派生 */
+  if(Array.isArray(words)){
+    const seenForm = new Set(), seenPat = new Set();
+    words.forEach(w=>{
+      const f = deriveForm(w);
+      if(f && !seenForm.has(f.base+'|'+f.need)){ seenForm.add(f.base+'|'+f.need); forms.push(f); }
+      const p = derivePatfill(w);
+      if(p && !seenPat.has(p.sent)){ seenPat.add(p.sent); pats.push(p); }
+    });
+  }
+  const pick = (arr, n, out) => { shuffle(arr).slice(0,n).forEach(x=>out.push(x)); };
+  const mixed = base.slice();
+  const quotas = [];
+  if(fills.length) quotas.push({arr:fills, n: Math.min(2, fills.length), out:[]});
+  if(forms.length) quotas.push({arr:forms, n: Math.min(1, forms.length), out:[]});
+  if(pats.length)  quotas.push({arr:pats,  n: Math.min(1, pats.length),  out:[]});
+  if(cns.length)   quotas.push({arr:cns,   n: Math.min(1, cns.length),   out:[]});
+  if(liss.length)  quotas.push({arr:liss,  n: Math.min(1, liss.length),  out:[]});
+  if(reads.length) quotas.push({arr:reads, n: Math.min(1, reads.length), out:[]});
+  quotas.forEach(q=>pick(q.arr, q.n, q.out));
+  /* 跟读放最后，其他插在中部 */
+  quotas.forEach(q=>{
+    if(q.out.length && q.out[0].t === 'read') q.out.forEach(x=>mixed.push(x));
+    else if(q.out.length){ const pos = Math.max(1, Math.floor(mixed.length/2)); mixed.splice(pos,0,...q.out); }
+  });
+  return mixed;
+}
+
 function startQuiz(planet, level, mode){
   S.planet = planet; S.level = level; S.mode = mode;
   S.qs = level.questions.slice();
-  if(level.boss) S.qs = shuffle(S.qs).slice(0, 15);
+  const lvWords = (level.card && level.card.words) || [];
+  if(mode !== 'exam' && !level.noMix && (!level.boss)) S.qs = mixQuestions(S.qs, lvWords);
+  if(level.boss) S.qs = shuffle(mixQuestions(S.qs, lvWords)).slice(0, 15);
   S.idx = 0; S.hearts = 3; S.combo = 0; S.maxCombo = 0; S.right = 0; S.wrong = 0;
   S.locked = false; S.wrongList = []; S.startAt = Date.now();
   S.matchSel = null; S.matchDone = 0; S.matchErr = false; S.examMark = {};
@@ -3225,6 +3863,8 @@ function renderHud(){
   const hearts = $('#hudHearts');
   if(S.mode === 'exam'){
     hearts.innerHTML = '<span style="color:#ffcc66;font-size:12px;letter-spacing:0">期末模拟考</span>';
+  } else if(S.level && S.level.aiMode){
+    hearts.innerHTML = '<span style="color:#8ec5ff;font-size:12px;letter-spacing:0">AI 练习 · 不扣心</span>';
   } else if(S.mode === 'challenge'){
     let h = '';
     for(let i=0;i<3;i++) h += i < S.hearts ? '♥' : '<span class="off">♥</span>';
@@ -3243,10 +3883,202 @@ function progressBar(){
   $('#pbarFill').style.width = p + '%';
 }
 
-const TYPE_LABEL = { choice:'选择题', listen:'听音选词', spell:'拼写', order:'连词成句', match:'连连看' };
+const TYPE_LABEL = { choice:'选择题', listen:'听音选词', spell:'拼写', order:'连词成句', match:'连连看', fill:'补全句子', read:'朗读跟读', form:'词形变换', patfill:'搭配补全' };
+
+/* ================= 手打题提示 ================= */
+/* 常用虚词/高频小词的中文与用法（不在词表里，单独补一份，让填空题也有提示） */
+const COMMON_WORD_CN = {
+  'of':'……的 / 属于', 'for':'为了 / 给 / 因为', 'in':'在……里 / 用（语言、方式）',
+  'on':'在……上 / 关于', 'at':'在（某点、某时）', 'to':'到 / 向 / （不定式符号）',
+  'with':'和……一起 / 用（工具）', 'from':'从……', 'by':'通过 / 乘坐 / 在……旁边',
+  'about':'关于 / 大约', 'into':'进入', 'as':'作为 / 像……一样', 'off':'离开 / 关闭',
+  'over':'在……上方 / 超过', 'up':'向上', 'down':'向下', 'out':'出去 / 向外',
+  'back':'向后 / 回来', 'away':'离开 / 远离', 'through':'穿过', 'across':'横过',
+  'between':'在两者之间', 'among':'在三者及以上之间', 'during':'在……期间',
+  'before':'在……之前', 'after':'在……之后', 'until':'直到', 'since':'自从',
+  'while':'当……时候 / 然而', 'because':'因为', 'if':'如果 / 是否', 'when':'什么时候 / 当……时',
+  'where':'在哪里', 'what':'什么', 'which':'哪一个', 'who':'谁', 'whose':'谁的',
+  'how':'怎样 / 多么', 'why':'为什么', 'that':'那个 / 引导从句',
+  'a':'一个（辅音音素前）', 'an':'一个（元音音素前）', 'the':'这个 / 那个（特指）',
+  'is':'是（第三人称单数）', 'are':'是（复数/第二人称）', 'am':'是（第一人称单数）',
+  'was':'是（过去式，单数）', 'were':'是（过去式，复数）', 'be':'是 / 成为',
+  'do':'做 / 助动词', 'does':'做（第三人称单数）/ 助动词', 'did':'做（过去式）/ 助动词',
+  'have':'有 / 助动词', 'has':'有（第三人称单数）', 'had':'有（过去式）',
+  'not':'不 / 没有', "needn't":'不必', "don't":'不', "doesn't":'不（第三人称单数）',
+  "didn't":'不（过去式）', "can't":'不能', "won't":'将不',
+  'and':'和 / 并且', 'or':'或者', 'but':'但是', 'so':'所以', 'nor':'也不',
+  'too':'也 / 太', 'also':'也', 'very':'很 / 非常', 'only':'只 / 仅仅',
+  'already':'已经', 'yet':'还 / 已经（疑问否定）', 'just':'刚刚 / 只是',
+  'still':'仍然', 'even':'甚至', 'ever':'曾经', 'never':'从不',
+  'always':'总是', 'usually':'通常', 'often':'经常', 'sometimes':'有时',
+  'seldom':'很少', 'hardly':'几乎不', 'once':'一次 / 曾经', 'twice':'两次',
+  'me':'我（宾格）', 'him':'他（宾格）', 'her':'她（宾格）/ 她的', 'us':'我们（宾格）',
+  'them':'他们（宾格）', 'my':'我的', 'your':'你的', 'his':'他的', 'its':'它的',
+  'our':'我们的', 'their':'他们的', 'mine':'我的（名词性）', 'yours':'你的（名词性）',
+  'hers':'她的（名词性）', 'ours':'我们的（名词性）', 'theirs':'他们的（名词性）',
+  'myself':'我自己', 'yourself':'你自己', 'himself':'他自己', 'herself':'她自己',
+  'ourselves':'我们自己', 'themselves':'他们自己', 'itself':'它自己',
+  'this':'这个', 'these':'这些', 'those':'那些', 'there':'那里 / 存在',
+  'here':'这里', 'now':'现在', 'then':'那时 / 然后', 'today':'今天',
+  'more':'更多', 'most':'最多 / 最', 'much':'许多（不可数）', 'many':'许多（可数）',
+  'some':'一些', 'any':'任何 / 一些（疑问否定）', 'no':'没有 / 不',
+  'all':'全部', 'both':'两者都', 'each':'每个', 'every':'每个', 'other':'其他的',
+  'another':'另一个', 'enough':'足够的', 'own':'自己的', 'same':'相同的',
+  'such':'这样的', 'what a':'多么……的一个'
+};
+
+const _wInfoCache = new Map();
+/* 查一个英文词的中文含义/音标：先本关词表，再全包词表，支持简单词形还原 */
+function lookupWordInfo(word){
+  const w = String(word || '').trim().toLowerCase().replace(/[^a-z' -]/g, '');
+  if(!w) return null;
+  if(_wInfoCache.has(w)) return _wInfoCache.get(w);
+
+  const matchIn = (list)=>{
+    if(!Array.isArray(list) || !list.length) return null;
+    let hit = list.find(x => String(x.w || '').toLowerCase() === w);
+    if(hit) return hit;
+    /* 词形还原：tries→try、watched→watch、making→make 等 */
+    const stems = new Set();
+    if(/ies$/.test(w)) stems.add(w.replace(/ies$/, 'y'));
+    if(/ied$/.test(w)) stems.add(w.replace(/ied$/, 'y'));
+    if(/(es|s)$/.test(w)) stems.add(w.replace(/(es|s)$/, ''));
+    if(/ing$/.test(w)){ stems.add(w.replace(/ing$/, '')); stems.add(w.replace(/ing$/, 'e')); }
+    if(/(ed|d)$/.test(w)){ stems.add(w.replace(/(ed|d)$/, '')); stems.add(w.replace(/d$/, '')); }
+    if(/ly$/.test(w)) stems.add(w.replace(/ly$/, ''));
+    if(/er$/.test(w)){ stems.add(w.replace(/er$/, '')); stems.add(w.replace(/er$/, 'e')); }
+    for(const s of stems){
+      if(!s || s === w || s.length < 2) continue;
+      const h = list.find(x => String(x.w || '').toLowerCase() === s);
+      if(h) return h;
+    }
+    return null;
+  };
+
+  let out = null;
+  const lv = (typeof S !== 'undefined' && S && S.level) ? S.level : null;
+  let hit = matchIn(lv && lv.card && lv.card.words);
+  if(!hit){
+    try{
+      const pack = curPack();
+      for(const p of (pack.planets || [])){
+        for(const l of (p.levels || [])){
+          hit = matchIn(l && l.card && l.card.words);
+          if(hit) break;
+        }
+        if(hit) break;
+      }
+    }catch(e){}
+  }
+  if(hit) out = { w: hit.w, ph: hit.p || hit.ph || '', cn: hit.c || hit.cn || '' };
+  if(!out && typeof WORD_EXTRA !== 'undefined' && WORD_EXTRA[w]){
+    const e = WORD_EXTRA[w];
+    if(e.c || e.cn || e.p || e.ph) out = { w, ph: e.p || e.ph || '', cn: e.c || e.cn || '' };
+  }
+  /* 词形变化反查：tries/planned 等能通过 forms 反查到原形与中文 */
+  if(!out && typeof WORD_EXTRA !== 'undefined'){
+    for(const base of Object.keys(WORD_EXTRA)){
+      const f = WORD_EXTRA[base] && WORD_EXTRA[base].forms;
+      if(!f) continue;
+      for(const k of Object.keys(f)){
+        const v = cleanFormVal(f[k]);
+        if(v && v.toLowerCase() === w){
+          const bInfo = lookupWordInfo(base);
+          out = { w: base, ph: bInfo ? bInfo.ph : '', cn: bInfo ? bInfo.cn : '', derived: true };
+          break;
+        }
+      }
+      if(out) break;
+    }
+  }
+  /* 常用虚词兜底 */
+  if(!out && COMMON_WORD_CN[w]) out = { w, ph:'', cn: COMMON_WORD_CN[w], common: true };
+  _wInfoCache.set(w, out);
+  return out;
+}
+
+/* 生成提示条 HTML：中文含义 / 词原形 / 词性 / 首字母 / 字母数 */
+function buildQuestionTip(q){
+  if(!q) return '';
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const rows = [];
+  const push = (tag, main, extra)=>{
+    if(!main) return;
+    rows.push(`<div class="tiphint"><span class="tp-tag">${esc(tag)}</span><span class="tp-main">${main}</span>${extra ? `<span class="tp-extra">${extra}</span>` : ''}</div>`);
+  };
+  const letters = String(q.answer || '').replace(/[^A-Za-z]/g, '');
+  const isPhrase = /\s/.test(String(q.answer || '').trim());
+  const nWords = String(q.answer || '').trim().split(/\s+/).filter(Boolean).length;
+
+  if(q.t === 'fill'){
+    if(isPhrase){
+      /* 短语答案：只给词数和总字母数，避免泄露每个词的形状 */
+      const each = String(q.answer||'').trim().split(/\s+/).filter(Boolean).join('');
+      push('提示', `填 <b>${nWords}</b> 个词，共 ${each.replace(/[^A-Za-z]/g,'').length} 个字母`, '注意时态、单复数和固定搭配');
+      return rows.join('');
+    }
+    const info = lookupWordInfo(q.answer);
+    if(info && info.cn){
+      const ansLower = String(q.answer || '').toLowerCase();
+      if(info.common || info.w.toLowerCase() === ansLower){
+        /* 答案本身就在词表/小词库里 */
+        push('提示', `空格处：<b>${esc(info.cn)}</b>`, info.ph ? `音标 ${esc(info.ph)}` : '');
+      } else if(info.w.toLowerCase() !== ansLower){
+        /* 答案是某个词的变形（matters←matter、tries←try），提示原形与中文，不直接给答案 */
+        push('提示', `关键词原形 <b>${esc(info.w)}</b>${info.cn ? ' · ' + esc(info.cn) : ''}`,
+          '根据这句话的时态 / 人称，把它改成正确形式');
+      } else {
+        push('提示', `关键词 <b>${esc(info.w)}</b>${info.cn ? ' · ' + esc(info.cn) : ''}`,
+          '根据这句话的时态 / 人称，把词改成正确形式');
+      }
+    } else if(letters.length >= 6){
+      push('提示', `首字母 <b>${esc(letters[0].toLowerCase())}</b>，共 ${letters.length} 个字母`, '想想这句话里该用哪个词');
+    } else if(letters.length >= 2){
+      push('提示', `共 ${letters.length} 个字母`, '注意时态和搭配，想想该填哪个词');
+    } else if(letters.length === 1){
+      push('提示', '这是一个小词（a / I 之类）', '看看句子里缺的是不是冠词或代词');
+    }
+  }
+  else if(q.t === 'patfill'){
+    /* 搭配骨架与中文已由题干大字展示；只有含 sth./sb. 缩写时才补一句说明，避免重复 */
+    if(q.abbr) push('提示', 'sth. = something，sb. = somebody。空格处只填一个介词或小词');
+  }
+  else if(q.t === 'form'){
+    const info = lookupWordInfo(q.base);
+    const cn = info && info.cn ? esc(info.cn) : '';
+    /* 原形和"写出它的X"都已在题干显示，提示条只补中文含义或字母数 */
+    if(cn) push('提示', `「${cn}」`);
+    else push('提示', `共 ${String(q.answer||'').replace(/[^A-Za-z]/g,'').length} 个字母`);
+  }
+  else if(q.t === 'spell' && q.sub === 'listen2en'){
+    if(isPhrase) push('提示', `共 ${nWords} 个词`, '先多听几遍再写');
+    else if(letters.length) push('提示', `首字母 <b>${esc(letters[0].toLowerCase())}</b>，共 ${letters.length} 个字母`, '先多听几遍再写');
+  }
+  else if(q.t === 'spell' && q.sub === 'cn2en'){
+    if(isPhrase){
+      push('提示', `共 ${nWords} 个词`, '注意词序与固定搭配');
+    } else {
+      const info = lookupWordInfo(q.answer);
+      const bits = [];
+      if(info && info.ph) bits.push(`音标 ${esc(info.ph)}`);
+      if(letters.length) bits.push(`共 ${letters.length} 个字母`);
+      if(bits.length) push('提示', bits.join(' · '), letters.length >= 6 ? `首字母 <b>${esc(letters[0].toLowerCase())}</b>` : '先想词根，再想拼写');
+    }
+  }
+  return rows.join('');
+}
 
 function renderQuestion(){
   clearInterval(S.clockId);
+  /* 切题前：如果还在录音，自动停掉并静默收尾，避免 onstop 访问已销毁 DOM */
+  if(REC.recorder && REC.recorder.state === 'recording'){
+    try{ REC.recorder.stop(); }catch(e){}
+    clearInterval(REC.secId); REC.sec = 0;
+    REC.recorder = null;
+  }
+  try{ if(REC.stream) REC.stream.getTracks().forEach(t=>t.stop()); }catch(e){}
+  REC.stream = null;
+  REC.starting = false;
   const timed = (S.mode === 'challenge' || S.mode === 'exam') && S.level.timeLimit;
   if(timed && S.timeLeft > 0){
     S.clockId = setInterval(()=>{ S.timeLeft--; renderClock(); if(S.timeLeft<=0){ clearInterval(S.clockId); endQuiz(true); } }, 1000);
@@ -3265,9 +4097,14 @@ function renderQuestion(){
   const box = $('#quizBody');
   if(!q){ endQuiz(false); return; }
 
+  const subLab = q.sub === 'cn2en' ? '看中文写单词' : q.sub === 'listen2en' ? '听音写词' : '';
   let body = `<div class="qcard">
-    <div class="qtype">第 ${S.idx+1} / ${S.qs.length} 题 · ${TYPE_LABEL[q.t]||''}</div>
-    <div class="qtext">${q.q}</div>`;
+    <div class="qtype">第 ${S.idx+1} / ${S.qs.length} 题 · ${TYPE_LABEL[q.t]||''}${subLab ? ' · '+subLab : ''}</div>
+    ${q.t === 'fill' && q.sent
+      ? `<div class="qtext">${q.sent.replace(/___/g, '<span class="blank">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>')}</div><div class="qsub" style="margin-top:2px">在下面输入空格处应填的词</div>`
+      : `<div class="qtext">${q.q}</div>`}
+    ${q.t === 'fill' ? buildQuestionTip(q) : ''}
+  </div>`;
 
   if(q.t === 'listen'){
     body += `<div class="qspeak">
@@ -3294,7 +4131,7 @@ function renderQuestion(){
     });
   }
 
-  else if(q.t === 'spell'){
+  else if(q.t === 'spell' && !q.sub){
     const letters = shuffle(q.answer.split(''));
     holder.innerHTML = `
       <div class="build" id="buildBox"><span class="ph">点下面的字母拼出单词</span></div>
@@ -3380,6 +4217,86 @@ function renderQuestion(){
       b.addEventListener('click', ()=> handleMatch(q, b, holder));
     });
   }
+  /* ---- 第一批新题型 ---- */
+
+  else if(q.t === 'fill'){
+    holder.innerHTML = `
+      <input class="typein" id="typeinBox" type="text" autocomplete="off" autocapitalize="off"
+        spellcheck="false" placeholder="输入空格处应填的内容">
+      <div style="display:flex;gap:9px;margin-top:12px">
+        <button class="nextbtn" id="typeClear" style="flex:1">重来</button>
+        <button class="nextbtn" id="typeOk" style="flex:1.6;background:rgba(91,140,255,.24);border-color:rgba(91,140,255,.5)">确定</button>
+      </div>`;
+    bindTypein(q, holder, '');
+  }
+
+  else if(q.t === 'spell' && q.sub === 'cn2en'){
+    holder.innerHTML = `
+      <div class="qsub" style="margin:0 0 8px;font-size:16px">${q.hint || ''}</div>
+      ${buildQuestionTip(q)}
+      <input class="typein" id="typeinBox" type="text" autocomplete="off" autocapitalize="off"
+        spellcheck="false" placeholder="根据上面的意思写出英文单词">
+      <div style="display:flex;gap:9px;margin-top:12px">
+        <button class="nextbtn" id="typeClear" style="flex:1">重来</button>
+        <button class="nextbtn" id="typeOk" style="flex:1.6;background:rgba(91,140,255,.24);border-color:rgba(91,140,255,.5)">确定</button>
+      </div>`;
+    bindTypein(q, holder, '');
+  }
+
+  else if(q.t === 'spell' && q.sub === 'listen2en'){
+    holder.innerHTML = `
+      <div class="qspeak">
+        <button class="spk big" id="sayBtn2">🔊 再听一遍</button>
+        <span class="hint">听清后写出单词</span>
+      </div>
+      ${buildQuestionTip(q)}
+      <input class="typein" id="typeinBox" type="text" autocomplete="off" autocapitalize="off"
+        spellcheck="false" placeholder="写出你听到的单词">
+      <div style="display:flex;gap:9px;margin-top:12px">
+        <button class="nextbtn" id="typeClear" style="flex:1">重来</button>
+        <button class="nextbtn" id="typeOk" style="flex:1.6;background:rgba(91,140,255,.24);border-color:rgba(91,140,255,.5)">确定</button>
+      </div>`;
+    const b = $('#sayBtn2');
+    b.addEventListener('click', ()=>{ b.classList.add('on'); speak(q.say||q.answer); setTimeout(()=>b.classList.remove('on'), 1200); });
+    setTimeout(()=>speak(q.say||q.answer), 420);
+    bindTypein(q, holder, '');
+  }
+
+  else if(q.t === 'form'){
+    holder.innerHTML = `
+      <div class="wordform-card">
+        <span class="wf-base">${q.base}</span>
+        <span class="wf-arrow">→</span>
+        <span class="wf-blank">?</span>
+      </div>
+      ${buildQuestionTip(q)}
+      <input class="typein" id="typeinBox" type="text" autocomplete="off" autocapitalize="off"
+        spellcheck="false" placeholder="输入变换后的单词">
+      <div style="display:flex;gap:9px;margin-top:12px">
+        <button class="nextbtn" id="typeClear" style="flex:1">重来</button>
+        <button class="nextbtn" id="typeOk" style="flex:1.6;background:rgba(91,140,255,.24);border-color:rgba(91,140,255,.5)">确定</button>
+      </div>`;
+    bindTypein(q, holder);
+  }
+
+  else if(q.t === 'patfill'){
+    holder.innerHTML = `
+      <div class="pat-sent">${q.sent.replace(/___/g, '<span class="pblank">?</span>')}</div>
+      ${q.cn ? `<div class="pat-cn">${q.cn}</div>` : '<div style="height:10px"></div>'}
+      ${buildQuestionTip(q)}
+      <input class="typein" id="typeinBox" type="text" autocomplete="off" autocapitalize="off"
+        spellcheck="false" placeholder="补上空格处缺的那个词">
+      <div style="display:flex;gap:9px;margin-top:12px">
+        <button class="nextbtn" id="typeClear" style="flex:1">重来</button>
+        <button class="nextbtn" id="typeOk" style="flex:1.6;background:rgba(41,200,168,.2);border-color:rgba(41,200,168,.45)">确定</button>
+      </div>`;
+    bindTypein(q, holder);
+  }
+  else if(q.t === 'read'){
+    renderReadTask(q, holder);
+  }
+
+
 }
 
 function redrawBuild(buildBox, q, holder){
@@ -3421,6 +4338,230 @@ function redrawOrder(buildBox, words, holder){
   });
 }
 
+
+
+/* ================= 第一批升级：手打组件 & 朗读跟读 ================= */
+
+/* ---- 手打输入组件（fill / cn2en / listen2en 共用） ---- */
+function bindTypein(q, holder){
+  const box = $('#typeinBox');
+  const clear = $('#typeClear');
+  const ok = $('#typeOk');
+  setTimeout(()=>{ try{ box.focus(); }catch(e){} }, 150);
+
+  clear.addEventListener('click', ()=>{
+    if(S.locked) return;
+    box.value = ''; box.focus();
+  });
+  const submit = ()=>{
+    if(S.locked) return;
+    const val = box.value;
+    if(!normalizeInput(val)){
+      box.classList.add('shake');
+      setTimeout(()=>box.classList.remove('shake'), 450);
+      /* 空输入不算错，只提示 */
+      const tip = holder.querySelector('.emptytip');
+      if(!tip){
+        const t = document.createElement('div');
+        t.className = 'emptytip';
+        t.textContent = '还没输入哦';
+        holder.insertBefore(t, holder.firstChild);
+        setTimeout(()=>t.remove(), 1400);
+      }
+      return;
+    }
+    box.disabled = true;
+    judge(q, answerMatch(val, q), val, q.answer, holder);
+  };
+  ok.addEventListener('click', submit);
+  box.addEventListener('keydown', e=>{
+    if(e.key === 'Enter'){ e.preventDefault(); submit(); }
+  });
+}
+
+/* ---- 录音仓库：IndexedDB 存最近 3 条 ---- */
+const RecDB = {
+  db: null,
+  open(){
+    return new Promise(res=>{
+      if(this.db) return res(this.db);
+      if(!window.indexedDB) return res(null);
+      const rq = indexedDB.open('qg_recs', 1);
+      rq.onupgradeneeded = e=>{
+        const db = e.target.result;
+        if(!db.objectStoreNames.contains('recs')) db.createObjectStore('recs', { keyPath:'id', autoIncrement:true });
+      };
+      rq.onsuccess = e=>{ this.db = e.target.result; res(this.db); };
+      rq.onerror = ()=>res(null);
+    });
+  },
+  put(blob, meta){
+    return this.open().then(db=>{
+      if(!db) return;
+      return new Promise(res=>{
+        const tx = db.transaction('recs','readwrite');
+        const st = tx.objectStore('recs');
+        const cur = { blob, sent:meta.sent, at:Date.now() };
+        const rq = st.add(cur);
+        rq.onsuccess = ()=>{
+          st.count().onsuccess = e=>{
+            const n = e.target.result;
+            if(n > 3){
+              /* 删最旧的 */
+              st.openCursor().onsuccess = ev=>{
+                const cursor = ev.target.result;
+                if(cursor && n > 3){ cursor.delete(); st.count().onsuccess = e2=>{ if(e2.target.result>3){} }; }
+              };
+            }
+          };
+        };
+        tx.oncomplete = ()=>res();
+      });
+    });
+  },
+  clearAll(){
+    return this.open().then(db=>{
+      if(!db) return;
+      return new Promise(res=>{
+        const tx = db.transaction('recs','readwrite');
+        tx.objectStore('recs').clear();
+        tx.oncomplete = ()=>res();
+      });
+    });
+  }
+};
+
+/* ---- 朗读跟读题型 ---- */
+const REC = { rec:null, chunks:[], url:null, recorder:null, sec:0, secId:null, stopFlag:false, starting:false, stream:null };
+
+function renderReadTask(q, holder){
+  holder.innerHTML = `
+    <div class="readcard">
+      <div class="readsent">${q.sent}</div>
+      <button class="spk big" id="rdSay">🔊 听标准音</button>
+
+      <div class="reczone" id="recZone">
+        <button class="recbtn" id="recBtn"><span class="recdot"></span>点击开始录音</button>
+        <div class="recinfo" id="recInfo"></div>
+      </div>
+
+      <div id="recResult" style="display:none">
+        <button class="nextbtn" id="rdPlay">▶ 播放我的发音</button>
+        <button class="nextbtn" id="rdAgain" style="margin-top:8px">重新录一次</button>
+      </div>
+
+      ${(q.focus && q.focus.length) ? `<div class="qsub" style="margin-top:14px">重点词：${q.focus.join(' · ')}</div>` : ''}
+      ${q.tip ? `<div class="exp" style="margin-top:6px">${q.tip}</div>` : ''}
+      <button class="nextbtn" id="rdDone" style="margin-top:14px;background:rgba(41,200,168,.16);border-color:rgba(41,200,168,.4)">练完了，下一题 ›</button>
+    </div>`;
+
+  $('#rdSay').addEventListener('click', e=>{
+    const b = e.currentTarget; b.classList.add('on');
+    speak(q.sent); setTimeout(()=>b.classList.remove('on'), 1600);
+  });
+  setTimeout(()=>speak(q.sent), 400);
+
+  const finish = ()=>{
+    /* 跟读题不算对错，直接过 */
+    S.right++; S.combo++; S.maxCombo = Math.max(S.maxCombo, S.combo);
+    markExam(q, true);
+    renderHud();
+    showFeedback(q, true, null, null, '读完啦，可以听回放对比', holder);
+    $('#rdDone').style.display = 'none';
+  };
+  $('#rdDone').addEventListener('click', finish);
+
+  /* 录音逻辑 */
+  const recBtn = $('#recBtn');
+  const recInfo = $('#recInfo');
+  const recZone = $('#recZone');
+
+  const unsupported = !navigator.mediaDevices || !window.MediaRecorder;
+  if(unsupported){
+    recInfo.textContent = '当前浏览器不支持录音，多听几遍标准音也可以哦。';
+    recBtn.style.display = 'none';
+    return;
+  }
+
+  let cleanup = ()=>{
+    clearInterval(REC.secId); REC.sec = 0; REC.stopFlag = false;
+    recBtn.classList.remove('recording');
+    recZone.classList.remove('live');
+  };
+
+  const startRec = ()=>{
+    /* 防重入：上一次还没拿到麦克风或正在录音时，再点不重复启动 */
+    if(REC.starting) return;
+    if(REC.recorder && REC.recorder.state === 'recording') return;
+    REC.starting = true;
+    navigator.mediaDevices.getUserMedia({ audio:true }).then(stream=>{
+      REC.starting = false;
+      /* 兜底：上一轮流没释放时先关掉，避免麦克风被占 */
+      try{ if(REC.stream) REC.stream.getTracks().forEach(t=>t.stop()); }catch(e){}
+      REC.stream = stream;
+      REC.chunks = [];
+      const mime = MediaRecorder.isTypeSupported('audio/webm;codecs=opus') ? 'audio/webm;codecs=opus'
+                 : MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+      REC.recorder = mime ? new MediaRecorder(stream, { mimeType:mime }) : new MediaRecorder(stream);
+      REC.recorder.ondataavailable = e=>{ if(e.data && e.data.size) REC.chunks.push(e.data); };
+      REC.recorder.onstop = ()=>{
+        try{ stream.getTracks().forEach(t=>t.stop()); }catch(e){}
+        if(REC.stream === stream) REC.stream = null;
+        const blob = new Blob(REC.chunks, { type: REC.recorder.mimeType || 'audio/webm' });
+        if(REC.url) URL.revokeObjectURL(REC.url);
+        REC.url = URL.createObjectURL(blob);
+        try{ RecDB.put(blob, { sent: q.sent }); }catch(e){}
+        const rr = $('#recResult');
+        /* 页面可能已切题，DOM 不存在时只存录音不强更新 UI */
+        if(!rr){ clearInterval(REC.secId); return; }
+        rr.style.display = 'block';
+        recBtn.innerHTML = '<span class="recdot"></span>已录好，可重新录';
+        recBtn.classList.remove('recording');
+        recInfo.textContent = '已录 ' + REC.sec + ' 秒';
+        recZone.classList.remove('live');
+        clearInterval(REC.secId);
+        /* 录完后按钮改回「重新录」，避免再点判成停止 */
+        recBtn.onclick = ()=>{
+          const es = $('#recResult'); if(es) es.style.display = 'none';
+          recBtn.innerHTML = '<span class="recdot"></span>点击开始录音';
+          recInfo.textContent = '';
+          startRec();
+        };
+      };
+      REC.sec = 0;
+      recBtn.classList.add('recording'); recZone.classList.add('live');
+      recInfo.textContent = '录音中… 点击结束';
+      REC.recorder.start();
+      REC.secId = setInterval(()=>{ REC.sec++; recInfo.textContent = '录音中 ' + REC.sec + 's · 点击结束'; }, 1000);
+      /* 点击结束模式：再点一次停止 */
+      recBtn.onclick = ()=> stopRec();
+      /* 防呆：最长 60 秒自动停 */
+      setTimeout(()=>{ if(REC.recorder && REC.recorder.state === 'recording' && REC.sec >= 60) stopRec(); }, 61000);
+    }).catch(err=>{
+      REC.starting = false;
+      recInfo.textContent = '拿不到麦克风（' + (err.name || '权限被拒') + '），可以只听标准音跟读哦。';
+      recBtn.style.display = 'none';
+    });
+  };
+  const stopRec = ()=>{
+    if(REC.recorder && REC.recorder.state === 'recording') REC.recorder.stop();
+    clearInterval(REC.secId);
+  };
+
+  recBtn.onclick = ()=> startRec();
+
+  $('#rdPlay').addEventListener('click', ()=>{
+    if(!REC.url) return;
+    const a = new Audio(REC.url); a.play();
+  });
+  $('#rdAgain').addEventListener('click', ()=>{
+    const rr = $('#recResult'); rr.style.display = 'none';
+    $('#recBtn').innerHTML = '<span class="recdot"></span>点击开始录音';
+    $('#recInfo').textContent = '';
+    recBtn.onclick = ()=> startRec();
+  });
+}
+
 function handleMatch(q, btn, holder){
   if(S.locked) return;
   if(btn.classList.contains('done')) return;
@@ -3446,7 +4587,7 @@ function handleMatch(q, btn, holder){
         // 配对过程中点错过，本题算错，不翻案
         S.wrong++;
         const pairsTxt = q.pairs.map(p=>p[0]+' → '+p[1]).join('；');
-        S.wrongList.push({ q:q.q, user:'配对过程中出现错误', right:pairsTxt, exp:q.exp });
+        S.wrongList.push({ q:q.q, user:'配对过程中出现错误', right:pairsTxt, exp:q.exp, ref:q });
         recordMistake(q, '配对过程中出现错误', pairsTxt);
         markExam(q, false);
         showFeedback(q, false, '配对过程中出现错误', pairsTxt, null, holder);
@@ -3463,7 +4604,7 @@ function handleMatch(q, btn, holder){
     markExam(q, false);
     renderHud();
     setTimeout(()=>btn.classList.remove('err'), 400);
-    if(S.mode === 'challenge'){
+    if(S.mode === 'challenge' && !(S.level && S.level.aiMode)){
       S.hearts--;
       renderHud();
       if(S.hearts <= 0){ setTimeout(()=>endQuiz(true), 350); }
@@ -3497,10 +4638,10 @@ function judge(q, ok, userAns, rightAns, holder){
   } else {
     S.wrong++;
     S.combo = 0;
-    S.wrongList.push({ q:q.q, user:userAns, right:rightAns, exp:q.exp });
+    S.wrongList.push({ q:q.q, user:userAns, right:rightAns, exp:q.exp, ref:q });
     recordMistake(q, userAns, rightAns);
     markExam(q, false);
-    if(S.mode === 'challenge'){
+    if(S.mode === 'challenge' && !(S.level && S.level.aiMode)){
       S.hearts--;
       renderHud();
     }
@@ -3966,12 +5107,12 @@ function endExam(failed){
 }
 
 /* ================= 错题记录 ================= */
-function recordMistake(q, user, right){
+function recordMistake(q, user, right, ref){
   const list = mistakes();
-  const key = q.q;
+  const key = q._key || q.q;
   const ex = list.find(m=>m.key === key);
   if(ex){ ex.times = (ex.times||1) + 1; ex.user = user; ex.right = right; ex.exp = q.exp; }
-  else list.push({ key, q:q.q, user, right, exp:q.exp, level: q._srcName || S.level.name, code: q._srcCode || S.level.code, times:1 });
+  else list.push({ key, q:q.q, user, right, exp:q.exp, level: q._srcName || S.level.name, code: q._srcCode || S.level.code, times:1, word: q.word || q.answer || q.w || '' });
   saveMistakes(list);
 }
 
@@ -3979,6 +5120,7 @@ function recordMistake(q, user, right){
 function endQuiz(failed){
   clearInterval(S.clockId);
   if(S.mode === 'exam'){ return endExam(failed); }
+  if(S.level && S.level.aiMode){ return endAiQuiz(failed); }
   const total = S.qs.length;
   const done = S.right + S.wrong;
   const rate = done ? S.right / done : 0;
@@ -4051,9 +5193,9 @@ function endQuiz(failed){
 
   const rw = $('#retryWrong');
   if(rw) rw.addEventListener('click', ()=>{
+    /* 优先从本轮实际出过的题里找（含派生新题型），找不到再回原题库 */
     const qs = S.wrongList.map(w=>{
-      const orig = S.level.questions.find(q=>q.q === w.q);
-      return orig;
+      return S.qs.find(q=>q.q === w.q) || S.level.questions.find(q=>q.q === w.q);
     }).filter(Boolean);
     if(!qs.length){ return; }
     S.qs = qs;
@@ -4066,9 +5208,763 @@ function endQuiz(failed){
   $('#backLevels').addEventListener('click', ()=> openPlanet(S.planet));
 }
 
+/* ================= 第二批升级：单词本 & 词卡扩展渲染 ================= */
+/* 单个词条的完整卡片（知识卡 / 单词本共用） */
+function wordBlockHtml(w){
+  const info = getWordInfo(w) || {};
+  let h = `<div class="kword">
+    <div class="kwline">
+      <span class="kw">${w.w}</span>
+      <span class="kph">${w.p||''}</span>
+      <button class="spk" data-say="${w.w}">🔊</button>
+      <span class="kcn">${w.c||''}</span>
+    </div>`;
+  if(info.forms){
+    const tags = Object.keys(info.forms).map(k=>{
+      const v = info.forms[k];
+      if(v === undefined || v === null || v === '') return '';
+      return `<span class="ktag"><i>${FORM_LABEL[k]||k}</i>${v}</span>`;
+    }).filter(Boolean).join('');
+    if(tags) h += `<div class="kforms">${tags}</div>`;
+  }
+  if(info.patterns && info.patterns.length){
+    h += `<div class="kpat">${info.patterns.map(p=>`<div class="kpat-i">${p}</div>`).join('')}</div>`;
+  }
+  if(info.ex) h += `<div class="kex">${info.ex}</div>`;
+  if(info.mix) h += `<div class="kmix">⚠ ${info.mix}</div>`;
+  h += `</div>`;
+  return h;
+}
+
+/* ---- 单词本 ---- */
+const WB = { unit:'__all', q:'' };
+
+/* 汇总当前教材全部单词（同词合并，记录所属星球） */
+function wordListAll(){
+  const pack = curPack();
+  if(!pack) return [];
+  const map = new Map();
+  pack.planets.forEach(pl=>{
+    pl.levels.forEach(lv=>{
+      const ws = (lv.card && lv.card.words) || [];
+      ws.forEach(w=>{
+        if(!w || !w.w) return;
+        const k = String(w.w).toLowerCase();
+        let rec = map.get(k);
+        if(!rec){ rec = { w:w.w, p:w.p||'', c:w.c||'', units:[] }; map.set(k, rec); }
+        if(pl.name && rec.units.indexOf(pl.name) < 0) rec.units.push(pl.name);
+      });
+    });
+  });
+  return Array.from(map.values());
+}
+
+/* 只刷新列表部分，保证搜索框光标不丢 */
+function wbRenderList(){
+  const box = $('#wbList');
+  if(!box) return;
+  const all = wordListAll();
+  const kw = WB.q.trim().toLowerCase();
+  const list = all.filter(r=>{
+    if(WB.unit !== '__all' && r.units.indexOf(WB.unit) < 0) return false;
+    if(!kw) return true;
+    const info = getWordInfo(r) || {};
+    const blob = [r.w, r.c, (info.patterns||[]).join(' '), info.ex||'', info.mix||''].join(' ').toLowerCase();
+    return blob.indexOf(kw) >= 0;
+  });
+  const cnt = $('#wbCount');
+  if(cnt){
+    const scope = WB.unit === '__all' ? '' : `（范围：${WB.unit}）`;
+    cnt.textContent = `共 ${all.length} 个词，当前显示 ${list.length} 个${scope} · 点小喇叭可以听发音`;
+  }
+  box.innerHTML = list.length
+    ? `<div class="kpanel">${list.map(r=>wordBlockHtml(r)).join('')}</div>`
+    : `<div class="wb-empty">没有匹配的单词${WB.unit === '__all' ? '，换个关键词试试。' : '。<br>当前只在这个单元里找，试试点上面的「全部」再搜。'}</div>`;
+  box.querySelectorAll('[data-say]').forEach(b=>{
+    b.addEventListener('click', ()=> speak(b.dataset.say));
+  });
+}
+
+function renderWords(){
+  const box = $('#wordBody');
+  const pack = curPack();
+  if(!pack){
+    box.innerHTML = `<div class="emptybox">书架里还没有教材。<br>先去「教材管理」导入一份数据包。</div>`;
+    show('words', { title:'单词本' });
+    return;
+  }
+  const all = wordListAll();
+  /* 单元筛选按教材里的星球顺序排列，再加一个「未归入单元」兜底 */
+  const units = [];
+  pack.planets.forEach(pl=>{ if(pl.name && units.indexOf(pl.name) < 0) units.push(pl.name); });
+  all.forEach(r=>r.units.forEach(u=>{ if(units.indexOf(u)<0) units.push(u); }));
+
+  let html = `<input class="wb-search" id="wbSearch" type="text" placeholder="搜单词、中文或搭配…" value="${(WB.q||'').replace(/"/g,'&quot;')}">`;
+  html += `<div class="wb-barrow" id="wbBarWrap"><div class="wb-bar" id="wbBar">
+    <button class="wb-chip ${WB.unit==='__all'?'on':''}" data-u="__all">全部</button>
+    ${units.map(u=>`<button class="wb-chip ${WB.unit===u?'on':''}" data-u="${u}">${u}</button>`).join('')}
+  </div></div>
+  <div class="wb-count" id="wbCount"></div>
+  <div id="wbList"></div>`;
+
+  box.innerHTML = html;
+  show('words', { title:'单词本', right: all.length + ' 词' });
+  wbRenderList();
+
+  box.querySelectorAll('.wb-chip').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      WB.unit = b.dataset.u;
+      box.querySelectorAll('.wb-chip').forEach(x=>x.classList.toggle('on', x===b));
+      wbRenderList();
+    });
+  });
+  /* 筛选条可横滑：滚到最右时去掉渐隐遮罩，提示用户已到底 */
+  const bar = $('#wbBar'), wrap = $('#wbBarWrap');
+  if(bar && wrap){
+    const syncBar = ()=>{
+      const atEnd = bar.scrollLeft + bar.clientWidth >= bar.scrollWidth - 4;
+      wrap.classList.toggle('at-end', atEnd);
+    };
+    bar.addEventListener('scroll', syncBar);
+    setTimeout(syncBar, 60);
+  }
+  const si = $('#wbSearch');
+  if(si){
+    si.addEventListener('input', ()=>{
+      WB.q = si.value;
+      /* 一旦开始搜索就回到「全部」，避免搜不到以为是没这个词 */
+      if(WB.q.trim() && WB.unit !== '__all'){
+        WB.unit = '__all';
+        box.querySelectorAll('.wb-chip').forEach(x=>x.classList.toggle('on', x.dataset.u === '__all'));
+      }
+      wbRenderList();
+    });
+  }
+}
+
+/* ================= 第三批升级：AI 出题工作台 =================
+   应用本身完全离线：不出题、不发请求。这里只做三件事——
+   ① 把用户粘贴的知识点原文包装成结构化提示词（拿到外部网页对话里用）
+   ② 把 AI 返回的 JSON 校验成题库
+   ③ 用现成的答题引擎练这套题
+*/
+const LS_AI = 'qg_ai_v1';
+
+/* 题型别名表：AI 常把 choice 写成 multiple_choice、选择题等，统一映射回引擎的 t */
+const AI_TYPE_ALIAS = {
+  choice:'choice', select:'choice', single:'choice', mc:'choice', multiple_choice:'choice',
+  single_choice:'choice', 选择题:'choice', 单选:'choice', 选择:'choice',
+  listen:'listen', listening:'listen', 听力:'listen', 听音选词:'listen',
+  spell:'spell', spelling:'spell', 拼写:'spell', 写单词:'spell',
+  order:'order', reorder:'order', sentence_order:'order', 连词成句:'order', 排序:'order',
+  match:'match', matching:'match', 连线:'match', 连线题:'match', 连连看:'match', 配对:'match',
+  fill:'fill', blank:'fill', cloze:'fill', 填空:'fill', 填空题:'fill', 补全句子:'fill',
+  read:'read', reading:'read', 跟读:'read', 朗读:'read', 朗读跟读:'read',
+  form:'form', wordform:'form', word_form:'form', 词形变换:'form', 词形变化:'form',
+  patfill:'patfill', pattern:'patfill', phrase:'patfill', 搭配:'patfill', 搭配补全:'patfill', 固定搭配:'patfill'
+};
+
+/* 可挖空的介词小词（判断 fill 还是 patfill 时用） */
+const AI_PREPS = ['in','on','of','at','for','to','with','from','about','by','into','as','off','over','up','down','out','back','after','before','during','between','among','through','across','against','without','like','than','until','since','under','behind','around','near','along'];
+
+function aiStore(){ const v = loadJSON(LS_AI, []); return Array.isArray(v) ? v : []; }
+function saveAiStore(list){ saveJSON(LS_AI, list); }
+function aiFind(id){ return aiStore().find(s=>s && s.id === id) || null; }
+
+/* 清掉标签、压缩空白：用户粘贴来的内容一律当不信任文本处理 */
+function aiCleanText(s){
+  return String(s == null ? '' : s).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
+}
+function aiEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+}
+
+/* ---- 提示词生成：只出「引导部分」，知识点文档由用户在千问里自行上传 ---- */
+function aiBuildPrompt(count, scope){
+  const L = [];
+  L.push('你是初中英语老师，正在为七年级学生准备英语练习题。');
+  L.push('');
+  L.push('【资料】');
+  L.push('我会在同一条对话里上传（或粘贴）一份知识点资料。请严格依据这份资料出题，不要编造资料以外的内容。');
+  L.push('如果我还没上传资料，请先回复「请上传知识点资料」，不要自己编题。');
+  L.push('');
+  L.push('【出题要求】');
+  L.push('1. 一共出 ' + count + ' 道题。');
+  if(scope === 'basic'){
+    L.push('2. 本次只要 choice（选择题）、fill（补全句子）、spell（拼写）、order（连词成句）四种题型。');
+  } else if(scope === 'write'){
+    L.push('2. 本次只要 fill（补全句子）、spell（拼写）、form（词形变换）、patfill（补全搭配）四种题型。');
+  } else {
+    L.push('2. 题型尽量分散，尽量覆盖下面给出的全部题型。');
+  }
+  L.push('3. 面向 12-13 岁学生，难度以课本基础为主，不要出超纲题。');
+  L.push('4. 每道题都要能对应到资料里的具体单词、短语或语法点，不要出空泛的题。');
+  L.push('5. 每道题都要写 exp：一句话解析，说明为什么是这个答案。');
+  L.push('6. 只输出一个 JSON 对象，格式为 {"questions":[ ... ]}。不要输出任何解释文字，不要用 markdown 代码块，不要加注释。');
+  L.push('');
+  L.push('【题型与字段说明】（每题的 t 必须取下面之一）');
+  L.push('- choice 选择题：{"t":"choice","q":"题干","opts":["选项1","选项2","选项3","选项4"],"a":0,"exp":"解析"}');
+  L.push('  opts 固定 4 个选项，只有一个正确答案；a 是正确选项在 opts 里的序号，从 0 开始。');
+  L.push('- fill 补全句子：{"t":"fill","q":"补全句子","sent":"She ___ to school every day.","answer":"goes","exp":"解析"}');
+  L.push('  sent 里必须用 ___（三个下划线）表示空格，一道题只能有一个空格；answer 是应填入的词。');
+  L.push('- spell 看中文写单词：{"t":"spell","sub":"cn2en","q":"根据中文写出单词","hint":"女警察","answer":"policewoman","exp":"解析"}');
+  L.push('- spell 听音写词：{"t":"spell","sub":"listen2en","q":"听发音，写出单词","say":"brave","answer":"brave","exp":"解析"}');
+  L.push('- spell 字母拼写：{"t":"spell","q":"拼出这个单词","hint":"勇敢的","answer":"brave","exp":"解析"}');
+  L.push('- order 连词成句：{"t":"order","q":"连词成句","words":["is","she","a","teacher"],"answer":"She is a teacher.","exp":"解析"}');
+  L.push('  words 是打乱顺序的词块，answer 是正确句子（首字母大写、句末带标点）。');
+  L.push('- match 连线：{"t":"match","q":"把单词和中文意思连起来","pairs":[["brave","勇敢的"],["polite","有礼貌的"],["honest","诚实的"]],"exp":"解析"}');
+  L.push('  pairs 至少 3 组，每组是 [左, 右] 两项。');
+  L.push('- form 词形变换：{"t":"form","q":"写出 go 的第三人称单数形式","base":"go","answer":"goes","exp":"解析"}');
+  L.push('- patfill 补全搭配：{"t":"patfill","q":"补全搭配","sent":"be curious ___","cn":"对……好奇","answer":"about","exp":"解析"}');
+  L.push('  sent 里用 ___ 表示空格；answer 只能填一个介词或小词，例如 in / on / about / with。');
+  L.push('- listen 听音选词：{"t":"listen","q":"听发音，选出正确的单词","say":"hospital","opts":["hospital","hotel","hostel","hobby"],"a":0,"exp":"解析"}');
+  L.push('');
+  L.push('资料上传后，请直接输出 JSON。');
+  return L.join('\n');
+}
+
+/* ---- 返回内容解析：容忍代码块、前后多余文字 ---- */
+function aiExtractJson(raw){
+  let s = String(raw || '').trim();
+  if(!s) return { err:'还没有粘贴内容。' };
+  /* 优先取 markdown 代码块里的内容 */
+  const fence = s.match(/```[a-zA-Z]*\s*([\s\S]*?)```/);
+  if(fence && fence[1].trim()) s = fence[1].trim();
+  const parse = t => { try{ return { v: JSON.parse(t) }; }catch(e){ return null; } };
+
+  let r = parse(s);
+  if(r) return r;
+  /* 退化：截取第一个 { 到最后一个 } */
+  const oi = s.indexOf('{'), oj = s.lastIndexOf('}');
+  if(oi >= 0 && oj > oi){
+    r = parse(s.slice(oi, oj+1));
+    if(r) return r;
+  }
+  /* 退化：截取第一个 [ 到最后一个 ] */
+  const ai = s.indexOf('['), aj = s.lastIndexOf(']');
+  if(ai >= 0 && aj > ai){
+    r = parse(s.slice(ai, aj+1));
+    if(r) return r;
+  }
+  return { err:'这段内容不是有效的 JSON。可能复制少了括号，或者 AI 在 JSON 前后写了说明文字。' };
+}
+
+/* 从各种外壳里取出题目数组 */
+function aiContainerQuestions(obj){
+  if(Array.isArray(obj)) return obj;
+  if(obj && typeof obj === 'object'){
+    const keys = ['questions','qs','items','data','list','exercises','题目','题'];
+    for(let i=0;i<keys.length;i++){
+      if(Array.isArray(obj[keys[i]])) return obj[keys[i]];
+    }
+    if(obj.t || obj.type) return [obj];
+  }
+  return null;
+}
+
+/* 题型识别：先看 t / type / 题型，识别不了再按字段推断 */
+function aiResolveType(q){
+  let t = q.t !== undefined ? q.t : (q.type !== undefined ? q.type : q['题型']);
+  if(t !== undefined && t !== null && t !== ''){
+    const k = String(t).toLowerCase().trim().replace(/[\s-]+/g, '_');
+    if(AI_TYPE_ALIAS[k]) return AI_TYPE_ALIAS[k];
+    if(AI_TYPE_ALIAS[String(t).trim()]) return AI_TYPE_ALIAS[String(t).trim()];
+  }
+  /* 字段推断 */
+  const opts = q.opts || q.options || q.choices;
+  if(Array.isArray(q.pairs) || Array.isArray(q.matches)) return 'match';
+  if(Array.isArray(q.words)) return 'order';
+  if(q.base !== undefined && q.base !== '') return 'form';
+  if(Array.isArray(opts)) return (q.say !== undefined || q.audio !== undefined) ? 'listen' : 'choice';
+  if(q.sent !== undefined && q.sent !== ''){
+    const sent = String(q.sent);
+    const ans = q.answer !== undefined ? String(q.answer).trim().toLowerCase() : '';
+    if(sent.indexOf('___') >= 0 || /_{2,}/.test(sent)){
+      if(ans && AI_PREPS.indexOf(ans) >= 0) return 'patfill';
+      return 'fill';
+    }
+    return 'read';
+  }
+  if(q.hint !== undefined && q.answer !== undefined) return 'spell';
+  if(q.answer !== undefined) return 'spell';
+  return null;
+}
+
+/* 把 a（正确答案）统一成 opts 里的序号 */
+function aiResolveAnswerIndex(a, opts){
+  if(typeof a === 'number' && isFinite(a)) return Math.floor(a);
+  const s = String(a == null ? '' : a).trim();
+  if(!s) return -1;
+  /* 形如 "B"、"（B）"、"b." */
+  const m = s.match(/^[（(]?\s*([A-Za-z])\s*[)）]?[.、]?$/);
+  if(m && opts.length <= 26){
+    const i = m[1].toUpperCase().charCodeAt(0) - 65;
+    if(i >= 0 && i < opts.length) return i;
+  }
+  /* 形如 "2"：提示词里约定 a 从 0 开始，优先按 0 基理解；0 基越界时再退回 1 基 */
+  const n = s.match(/^(\d+)$/);
+  if(n){
+    const v = parseInt(n[1], 10);
+    if(v >= 0 && v < opts.length) return v;
+    if(v - 1 >= 0 && v - 1 < opts.length) return v - 1;
+    return -1;
+  }
+  /* 直接写成了选项原文 */
+  const hit = opts.findIndex(o => String(o).trim() === s);
+  if(hit >= 0) return hit;
+  return -1;
+}
+
+/* 单题规范化：只保留引擎认识的字段，能修就修，修不了返回 err */
+function aiNormQuestion(raw, idx){
+  const tag = '第 ' + (idx+1) + ' 题';
+  if(!raw || typeof raw !== 'object' || Array.isArray(raw)) return { err: tag + '格式不对（应该是一个对象）。' };
+  const t = aiResolveType(raw);
+  if(!t) return { err: tag + '判断不出题型（缺少 t 字段）。' };
+
+  const qq = aiCleanText(raw.q !== undefined ? raw.q : (raw.question !== undefined ? raw.question : raw['题干']));
+  const exp = aiCleanText(raw.exp !== undefined ? raw.exp : (raw.explain !== undefined ? raw.explain : raw['解析']));
+  const out = { t };
+
+  /* 选择题族 */
+  if(t === 'choice' || t === 'listen'){
+    const optsRaw = raw.opts || raw.options || raw.choices;
+    if(!Array.isArray(optsRaw) || optsRaw.length < 2) return { err: tag + '缺少 opts 选项数组。' };
+    const opts = optsRaw.map(o => aiCleanText(typeof o === 'object' && o ? (o.text || o.label || '') : o)).filter(Boolean);
+    if(opts.length < 2) return { err: tag + '的选项是空的。' };
+    const a = aiResolveAnswerIndex(raw.a !== undefined ? raw.a : (raw.answer !== undefined ? raw.answer : raw.correct), opts);
+    if(a < 0) return { err: tag + '的正确答案 a 无法识别（应该写选项序号或选项原文）。' };
+    out.q = qq || (t === 'listen' ? '听发音，选出正确的单词' : '选出正确答案');
+    out.opts = opts;
+    out.a = a;
+    out.exp = exp;
+    if(t === 'listen'){
+      out.say = aiCleanText(raw.say !== undefined ? raw.say : (raw.audio !== undefined ? raw.audio : opts[a]));
+    }
+    return { q: out };
+  }
+
+  /* 连词成句 */
+  if(t === 'order'){
+    const answer = aiCleanText(raw.answer !== undefined ? raw.answer : raw.a);
+    if(!answer) return { err: tag + '缺少 answer（正确句子）。' };
+    let words = raw.words;
+    if(!Array.isArray(words) || !words.length) words = answer.replace(/([.?!,;:])/g, ' $1 ').split(/\s+/);
+    words = words.map(w => aiCleanText(w)).filter(Boolean);
+    if(words.length < 2) return { err: tag + '的 words 词块太少。' };
+    out.q = qq || '连词成句';
+    out.words = words;
+    out.answer = answer;
+    out.exp = exp;
+    return { q: out };
+  }
+
+  /* 连线 */
+  if(t === 'match'){
+    let pairs = raw.pairs || raw.matches;
+    if(!Array.isArray(pairs) || !pairs.length) return { err: tag + '缺少 pairs 配对数组。' };
+    const norm = [];
+    pairs.forEach(p=>{
+      if(Array.isArray(p) && p.length >= 2){
+        const l = aiCleanText(p[0]), r = aiCleanText(p[1]);
+        if(l && r) norm.push([l, r]);
+      } else if(p && typeof p === 'object'){
+        const l = aiCleanText(p.left !== undefined ? p.left : (p.l !== undefined ? p.l : (p.en !== undefined ? p.en : p.a)));
+        const r = aiCleanText(p.right !== undefined ? p.right : (p.r !== undefined ? p.r : (p.cn !== undefined ? p.cn : p.b)));
+        if(l && r) norm.push([l, r]);
+      }
+    });
+    if(norm.length < 2) return { err: tag + '的 pairs 里没有能用的配对。' };
+    out.q = qq || '把左右两侧配对连起来';
+    out.pairs = norm;
+    out.exp = exp;
+    return { q: out };
+  }
+
+  /* 补全句子 / 补全搭配 */
+  if(t === 'fill' || t === 'patfill'){
+    let sent = String(raw.sent !== undefined ? raw.sent : (raw.sentence !== undefined ? raw.sentence : ''));
+    if(!sent) return { err: tag + '缺少 sent 句子。' };
+    sent = sent.replace(/<[^>]*>/g, '').replace(/_{2,}/g, '___').trim();
+    if(sent.indexOf('___') < 0) return { err: tag + '的 sent 里没有用 ___ 标出空格。' };
+    const answer = aiCleanText(raw.answer !== undefined ? raw.answer : raw.a);
+    if(!answer) return { err: tag + '缺少 answer。' };
+    const accept = Array.isArray(raw.accept) ? raw.accept.map(x => aiCleanText(x)).filter(Boolean) : [];
+    if(t === 'fill'){
+      out.q = qq || '补全句子';
+      out.sent = sent;
+      out.answer = answer;
+      out.accept = accept;
+      out.exp = exp;
+    } else {
+      out.q = qq || '补全搭配';
+      out.sent = sent;
+      out.cn = aiCleanText(raw.cn !== undefined ? raw.cn : (raw.zh !== undefined ? raw.zh : ''));
+      out.answer = answer;
+      out.accept = accept;
+      out.abbr = /\b(sth|sb)\b/i.test(sent);
+      out.exp = exp;
+    }
+    return { q: out };
+  }
+
+  /* 跟读 */
+  if(t === 'read'){
+    const sent = aiCleanText(raw.sent !== undefined ? raw.sent : (raw.sentence !== undefined ? raw.sentence : ''));
+    if(!sent) return { err: tag + '缺少 sent 跟读句。' };
+    out.q = qq || '跟读这句话';
+    out.sent = sent;
+    out.focus = Array.isArray(raw.focus) ? raw.focus.map(x => aiCleanText(x)).filter(Boolean).slice(0, 3) : [];
+    out.tip = aiCleanText(raw.tip || '');
+    out.exp = exp;
+    return { q: out };
+  }
+
+  /* 词形变换 */
+  if(t === 'form'){
+    const base = aiCleanText(raw.base !== undefined ? raw.base : (raw.word !== undefined ? raw.word : ''));
+    const answer = aiCleanText(raw.answer !== undefined ? raw.answer : raw.a);
+    if(!base) return { err: tag + '缺少 base（原词）。' };
+    if(!answer) return { err: tag + '缺少 answer。' };
+    out.q = qq || ('写出 ' + base + ' 的变化形式');
+    out.base = base;
+    out.answer = answer;
+    out.accept = Array.isArray(raw.accept) ? raw.accept.map(x => aiCleanText(x)).filter(Boolean) : [];
+    out.exp = exp;
+    return { q: out };
+  }
+
+  /* 拼写三兄弟 */
+  if(t === 'spell'){
+    const answer = aiCleanText(raw.answer !== undefined ? raw.answer : raw.a);
+    if(!answer) return { err: tag + '缺少 answer。' };
+    let sub = raw.sub !== undefined ? raw.sub : raw.subtype;
+    sub = sub === undefined || sub === null ? '' : String(sub).toLowerCase().trim();
+    const hasCn = raw.hint !== undefined && raw.hint !== '';
+    const listenish = /listen|听/.test(sub) || (raw.say !== undefined && !hasCn);
+    out.answer = answer;
+    out.exp = exp;
+    if(listenish){
+      out.sub = 'listen2en';
+      out.q = qq || '听发音，写出单词';
+      out.say = aiCleanText(raw.say !== undefined ? raw.say : answer);
+    } else if(hasCn || /cn2en|中/.test(sub)){
+      out.sub = 'cn2en';
+      out.q = qq || '根据中文写出单词';
+      out.hint = aiCleanText(raw.hint !== undefined ? raw.hint : (raw.cn || ''));
+    } else {
+      out.q = qq || '拼出这个单词';
+      if(hasCn) out.hint = aiCleanText(raw.hint);
+    }
+    return { q: out };
+  }
+
+  return { err: tag + '的题型「' + t + '」暂不支持。' };
+}
+
+/* 把一组 AI 原始题目规范化：返回可用题目与问题清单 */
+function aiNormalizeAll(rawList){
+  const ok = [], bad = [];
+  rawList.forEach((raw, i)=>{
+    const r = aiNormQuestion(raw, i);
+    if(r && r.q) ok.push(r.q);
+    else bad.push((r && r.err) || ('第 ' + (i+1) + ' 题无法识别。'));
+  });
+  return { ok, bad };
+}
+
+/* ---- 页面 ---- */
+const AI = { prompt:'', lastSetId:'' };
+
+function renderAi(){
+  const sets = aiStore();
+  const box = $('#aiBody');
+  let html = '';
+
+  html += `<div class="ai-note">
+    应用本身不联网。这一页做的事是：生成一段「出题要求」→ 你打开千问，上传知识点文档并粘上这段要求 → 再把千问返回的题目粘回来。<br>
+    题目存在本机浏览器里，可以反复练，不会影响现有 40 关的进度和星星。
+  </div>`;
+  /* 已有题库 */
+  html += `<div class="sect-title">我的 AI 题库 · ${sets.length} 套</div>`;
+  if(!sets.length){
+    html += `<div class="ai-empty">还没有 AI 题库。<br>按下面 1 → 2 → 3 步做一次，就有了。</div>`;
+  } else {
+    sets.slice().reverse().forEach(s=>{
+      const qs = Array.isArray(s.questions) ? s.questions : [];
+      const types = {};
+      qs.forEach(q=>{ const k = TYPE_LABEL[q.t] || q.t; types[k] = (types[k]||0) + 1; });
+      const tags = Object.keys(types).map(k=>`<span class="ac-tag">${k} ${types[k]}</span>`).join('');
+      const d = new Date(s.at || Date.now());
+      html += `<div class="ai-card">
+        <div class="ac-top">
+          <div style="flex:1;min-width:0">
+            <div class="ac-name">${aiEsc(s.name || '未命名题库')}</div>
+            <div class="ac-meta">${qs.length} 题 · ${d.getMonth()+1} 月 ${d.getDate()} 日 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}</div>
+          </div>
+        </div>
+        ${tags ? `<div class="ac-tags">${tags}</div>` : ''}
+        <div class="ac-act">
+          <button class="go" data-play="${s.id}">开始练习</button>
+          <button data-rename="${s.id}">改名</button>
+          <button class="del" data-aidel="${s.id}" aria-label="删除">✕</button>
+        </div>
+      </div>`;
+    });
+  }
+
+  /* 步骤 1 */
+  html += `<div class="ai-step"><i>1</i>选出题数量和题型范围</div>
+  <div style="display:flex;gap:9px">
+    <select class="ai-sel" id="aiCount" style="flex:1">
+      <option value="10">出 10 题</option>
+      <option value="15">出 15 题</option>
+      <option value="20" selected>出 20 题</option>
+      <option value="30">出 30 题</option>
+    </select>
+    <select class="ai-sel" id="aiScope" style="flex:1.3">
+      <option value="all" selected>题型尽量全</option>
+      <option value="basic">只要选择 / 填空 / 拼写 / 连句</option>
+      <option value="write">只要手写类（填空 / 拼写 / 词形 / 搭配）</option>
+    </select>
+  </div>
+  <div class="ai-tools">
+    <button class="primary" id="aiGen">生成出题要求</button>
+    <button class="primary ghost" id="aiCopy" disabled>复制</button>
+  </div>
+  <textarea class="ai-area ai-prompt mono" id="aiPrompt" rows="7" readonly placeholder="点「生成出题要求」后，这里会出现一段可以复制的文字。">${AI.prompt ? aiEsc(AI.prompt) : ''}</textarea>
+  <div class="ai-msg" id="aiMsg"></div>`;
+
+  /* 步骤 2 */
+  html += `<div class="ai-step"><i>2</i>去千问：上传文档 + 粘上出题要求</div>
+  <a class="ai-portal" href="https://www.qianwen.com/" target="_blank" rel="noopener noreferrer">
+    <span class="ap-ico">Q</span>
+    <span class="ap-txt"><b>打开千问</b><i>qianwen.com · 上传文档后再粘出题要求</i></span>
+    <span class="ap-go">›</span>
+  </a>
+  <div class="ai-note" style="margin-top:10px">
+    顺序：先在千问里上传知识点文档（或直接粘文字）→ 再把上面这段「出题要求」粘进去 → 一起发送。<br>
+    千问会回你一段 JSON，全部复制下来。
+  </div>`;
+
+  /* 步骤 3 */
+  html += `<div class="ai-step"><i>3</i>把 AI 返回的内容粘回来</div>
+  <input class="ai-name" id="aiName" type="text" placeholder="给这套题起个名字，例如：Unit1 单词练习">
+  <textarea class="ai-area mono" id="aiPaste" rows="6" placeholder='把 AI 回复里的 JSON 整段粘进来，形如 {"questions":[...]}。带不带代码块都可以。' style="margin-top:10px"></textarea>
+  <div class="ai-tools">
+    <button class="primary" id="aiImport">校验并保存</button>
+  </div>
+  <div class="ai-msg" id="aiMsg2"></div>
+  <div class="footnote">
+    千问回复里格式乱了不用改，应用会自动兼容代码块、前后说明文字、多种题型写法。<br>
+    如果只有个别题坏掉，会提示可以只存好的那些。<br>
+    AI 出的题可能存在知识点错误，练习前建议你自己先扫一眼。
+  </div>`;
+
+  box.innerHTML = html;
+  show('ai', { title:'AI 练习', right: sets.length ? sets.length + ' 套' : '' });
+
+  /* ---- 事件 ---- */
+  box.querySelectorAll('[data-play]').forEach(b=>{
+    b.addEventListener('click', ()=> aiStart(b.dataset.play));
+  });
+  box.querySelectorAll('[data-rename]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const s = aiFind(b.dataset.rename);
+      if(!s) return;
+      const nv = prompt('给这套题改个名字：', s.name || '未命名题库');
+      if(nv === null) return;
+      const t = nv.trim();
+      if(!t){ alert('名字不能为空。'); return; }
+      s.name = t;
+      saveAiStore(aiStore().map(x=> x.id === s.id ? s : x));
+      renderAi();
+    });
+  });
+  box.querySelectorAll('[data-aidel]').forEach(b=>{
+    b.addEventListener('click', ()=>{
+      const s = aiFind(b.dataset.aidel);
+      if(!s) return;
+      if(!confirm('删除题库《' + (s.name || '未命名题库') + '》吗？\n只删除这套 AI 题目，不影响教材进度。')) return;
+      saveAiStore(aiStore().filter(x=> x.id !== s.id));
+      renderAi();
+    });
+  });
+
+  const promptBox = $('#aiPrompt');
+  const msg1 = $('#aiMsg'), msg2 = $('#aiMsg2');
+  const showMsg = (el, kind, html2)=>{
+    el.className = 'ai-msg show ' + kind;
+    el.innerHTML = html2;
+    el.scrollIntoView({ behavior:'smooth', block:'nearest' });
+  };
+
+  $('#aiGen').addEventListener('click', ()=>{
+    const n = $('#aiCount').value;
+    const scope = $('#aiScope').value;
+    AI.prompt = aiBuildPrompt(n, scope);
+    promptBox.value = AI.prompt;
+    $('#aiCopy').disabled = false;
+    showMsg(msg1, 'ok', '出题要求已生成，约 ' + AI.prompt.length + ' 字。点「复制」，然后到千问里上传文档、粘贴这段要求。');
+  });
+
+  $('#aiCopy').addEventListener('click', ()=>{
+    if(!AI.prompt){ return; }
+    const done = ()=> showMsg(msg1, 'ok', '已复制。到千问里上传知识点文档，再把这段要求粘进去一起发送。');
+    const fallback = ()=>{
+      try{
+        promptBox.focus(); promptBox.select();
+        document.execCommand('copy');
+        window.getSelection().removeAllRanges();
+        done();
+      }catch(e){ showMsg(msg1, 'warn', '复制失败，请长按文字框手动全选复制。'); }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(AI.prompt).then(done, fallback);
+    } else fallback();
+  });
+
+  $('#aiCopy').addEventListener('click', ()=>{
+    if(!AI.prompt){ return; }
+    const done = ()=> showMsg(msg1, 'ok', '已复制。去 AI 网页对话里粘贴发送，把它返回的 JSON 整段复制回来。');
+    const fallback = ()=>{
+      try{
+        promptBox.focus(); promptBox.select();
+        document.execCommand('copy');
+        window.getSelection().removeAllRanges();
+        done();
+      }catch(e){ showMsg(msg1, 'warn', '复制失败，请长按提示词框手动全选复制。'); }
+    };
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(AI.prompt).then(done, fallback);
+    } else fallback();
+  });
+
+  $('#aiImport').addEventListener('click', ()=>{
+    const raw = $('#aiPaste').value.trim();
+    if(!raw){
+      showMsg(msg2, 'warn', '先把 AI 返回的内容粘到上面这个框里。');
+      return;
+    }
+    const ex = aiExtractJson(raw);
+    if(ex.err){ showMsg(msg2, 'err', ex.err); return; }
+
+    const list = aiContainerQuestions(ex.v);
+    if(!list || !list.length){
+      showMsg(msg2, 'err', '解析出来的 JSON 里没有找到题目数组。正确格式应该是 {"questions":[ ... ]}。');
+      return;
+    }
+    const res = aiNormalizeAll(list);
+    if(!res.ok.length){
+      showMsg(msg2, 'err', '这 ' + list.length + ' 道题都不符合格式要求：<ul>' + res.bad.slice(0,8).map(x=>'<li>' + aiEsc(x) + '</li>').join('') + '</ul>');
+      return;
+    }
+    const doSave = (qs)=>{
+      const nm = ($('#aiName').value || '').trim() || ('AI 题库 ' + (aiStore().length + 1));
+      const set = { id: 'ai' + Date.now(), name: nm, at: Date.now(), questions: qs };
+      qs.forEach((q, i)=>{ q._key = 'ai|' + set.id + '|' + i; });
+      const all = aiStore();
+      all.push(set);
+      saveAiStore(all);
+      AI.prompt = '';
+      renderAi();
+      showMsg($('#aiMsg2'), 'ok', '已保存《' + aiEsc(nm) + '》，共 ' + qs.length + ' 题。在上面的「我的 AI 题库」里点「开始练习」即可。');
+    };
+
+    if(res.bad.length){
+      showMsg(msg2, 'warn',
+        '共 ' + list.length + ' 道题，其中 ' + res.ok.length + ' 道可以保存，' + res.bad.length + ' 道有问题：<ul>' +
+        res.bad.slice(0, 8).map(x=>'<li>' + aiEsc(x) + '</li>').join('') +
+        (res.bad.length > 8 ? '<li>……还有 ' + (res.bad.length - 8) + ' 条</li>' : '') +
+        '</ul><button class="ai-force" id="aiForce">忽略有问题的 ' + res.bad.length + ' 题，只保存 ' + res.ok.length + ' 题</button>');
+      $('#aiForce').addEventListener('click', ()=> doSave(res.ok));
+      return;
+    }
+    doSave(res.ok);
+  });
+}
+
+/* ---- 用现成引擎练 AI 题库 ---- */
+function aiStart(setId){
+  const set = aiFind(setId);
+  if(!set || !Array.isArray(set.questions) || !set.questions.length){
+    alert('这套题库是空的，或者已经被删除了。');
+    renderAi();
+    return;
+  }
+  const qs = set.questions.map(q => Object.assign({}, q));
+  const level = {
+    id: 'ai_' + set.id, name: set.name || 'AI 练习', code: 'AI 练习',
+    questions: qs, noMix: true, aiMode: true, aiSetId: set.id
+  };
+  curPlanet = null; curLevel = null;
+  startQuiz(null, level, 'challenge');
+}
+
+/* AI 练习的结算：不写进度、不给星，只给正确率和错题回顾 */
+function endAiQuiz(failed){
+  const total = S.qs.length;
+  const done = S.right + S.wrong;
+  const rate = done ? S.right / done : 0;
+  const used = Math.round((Date.now() - S.startAt) / 1000);
+  const stars = failed ? 0 : (rate >= 0.9 ? 3 : rate >= 0.75 ? 2 : rate >= 0.6 ? 1 : 0);
+
+  let html = `<div class="result-hero">
+    <div class="bigstars">${failed ? '<span class="empty">★★★</span>' : starsHtml(stars, 3)}</div>
+    <h2>${failed ? '这次没做完' : (rate >= 0.9 ? '掌握得很好' : rate >= 0.75 ? '基本掌握' : rate >= 0.6 ? '还要再练' : '需要重点复习')}</h2>
+    <p>AI 练习 · ${aiEsc(S.level.name)} · ${total} 题</p>
+  </div>`;
+
+  html += `<div class="statrow">
+    <div class="stat"><div class="v">${S.right}/${total}</div><div class="l">答对题数</div></div>
+    <div class="stat"><div class="v">${Math.round(rate*100)}%</div><div class="l">正确率</div></div>
+    <div class="stat"><div class="v">${Math.floor(used/60)}:${String(used%60).padStart(2,'0')}</div><div class="l">用时</div></div>
+  </div>`;
+
+  if(S.maxCombo >= 2){
+    html += `<div class="tipbox" style="margin-bottom:14px">最高连击 ${S.maxCombo} 连。</div>`;
+  }
+
+  if(S.wrongList.length){
+    html += `<div class="sect-title">错题回顾</div><div class="rlist">`;
+    S.wrongList.forEach(w=>{
+      html += `<div class="ritem">
+        <div class="rq">${aiEsc(w.q)}</div>
+        <div class="ra">正确答案：${aiEsc(w.right)}</div>
+        ${w.exp ? `<div class="rx">${aiEsc(w.exp)}</div>` : ''}
+      </div>`;
+    });
+    html += `</div>`;
+    html += `<div class="shelf-note" style="margin-top:10px">这些错题已经记进错题本，归在「AI 练习 · ${aiEsc(S.level.name)}」下面。</div>`;
+  } else if(!failed){
+    html += `<div class="tipbox" style="margin-bottom:14px">全对，这套题已经很熟了。</div>`;
+  }
+
+  html += `<div class="btnrow">
+    ${S.wrongList.length ? `<button class="primary warm" id="aiRetryWrong">重点重练（${S.wrongList.length} 题）</button>` : ''}
+    <button class="primary" id="aiAgain">再练一遍</button>
+    <button class="primary ghost" id="aiBack">回 AI 题库</button>
+  </div>`;
+
+  $('#resultBody').innerHTML = html;
+  show('result', { title:'AI 练习结算', right:'AI' });
+
+  const rw = $('#aiRetryWrong');
+  if(rw) rw.addEventListener('click', ()=>{
+    const qs = S.wrongList.map(w => w.ref).filter(Boolean);
+    if(!qs.length) return;
+    S.qs = qs;
+    S.idx = 0; S.hearts = 3; S.combo = 0; S.maxCombo = 0; S.right = 0; S.wrong = 0;
+    S.wrongList = []; S.locked = false; S.startAt = Date.now(); S.timeLeft = 0; S.matchErr = false;
+    show('quiz', { title:'重练', right:'AI' });
+    renderQuestion();
+  });
+  $('#aiAgain').addEventListener('click', ()=> aiStart(S.level.aiSetId));
+  $('#aiBack').addEventListener('click', renderAi);
+}
+
 /* ================= 错题本 ================= */
-function renderMistakes(){
-  const list = mistakes();
+function renderMistakes(){  const list = mistakes();
   if(!list.length){
     $('#mistakeBody').innerHTML = `<div class="emptybox">错题本还是空的。<br>去闯关吧，答错的题会自动记到这里。</div>`;
     show('mistakes', { title:'错题本' });
@@ -4079,7 +5975,7 @@ function renderMistakes(){
     const k = m.code || '其他';
     (groups[k] = groups[k] || []).push(m);
   });
-  let html = `<div class="tipbox" style="margin-bottom:14px">共 ${list.length} 道错题。同一个知识点错得越多，越值得重看课本。</div>`;
+  let html = '';
   Object.keys(groups).forEach(k=>{
     html += `<div class="mgroup"><div class="gl">${k} · ${groups[k][0].level||''}</div>`;
     groups[k].forEach(m=>{
@@ -4107,11 +6003,13 @@ $('#backBtn').addEventListener('click', ()=>{
   else if(active === 'lib') renderShelf();
   else if(active === 'levels') renderMap();
   else if(active === 'card') { if(curPlanet) openPlanet(curPlanet); else renderMap(); }
-  else if(active === 'quiz'){ if(curPlanet) openPlanet(curPlanet); else renderMap(); }
-  else if(active === 'result'){ if(curPlanet) openPlanet(curPlanet); else renderMap(); }
+  else if(active === 'quiz'){ if(S.level && S.level.aiMode) renderAi(); else if(curPlanet) openPlanet(curPlanet); else renderMap(); }
+  else if(active === 'result'){ if(S.level && S.level.aiMode) renderAi(); else if(curPlanet) openPlanet(curPlanet); else renderMap(); }
   else if(active === 'mistakes') renderMap();
+  else if(active === 'words') renderMap();
   else if(active === 'exam') renderMap();
   else if(active === 'examhist') renderExamIntro();
+  else if(active === 'ai') renderMap();
   else if(active === 'map') renderShelf();
   else renderShelf();
 });
@@ -4119,83 +6017,145 @@ $('#toMistakes').addEventListener('click', renderMistakes);
 $('#toExam').addEventListener('click', renderExamIntro);
 $('#toExamHist').addEventListener('click', renderExamHist);
 $('#toLib').addEventListener('click', renderLib);
+$('#toWords').addEventListener('click', renderWords);
+$('#toAi').addEventListener('click', renderAi);
 
 renderShelf();
 
-/* ================= PWA 安装支持 ================= */
+</script>
+<script>
+/* ================= PWA：离线缓存 + 添加到主屏幕 ================= */
 (function(){
-  if(!('serviceWorker' in navigator)) return;
-  window.addEventListener('load', function(){
-    navigator.serviceWorker.register('./sw.js').catch(function(e){
-      console.warn('SW 注册失败：', e);
-    });
-  });
-})();
-
-/* 安装引导条：Android/Chrome 一键安装；iOS/鸿蒙显示手动指引 */
-(function(){
-  let deferredPrompt = null;
-  let bar = null;
-
-  function ua(){
-    const s = navigator.userAgent;
-    return {
-      ios: /iphone|ipad|ipod/i.test(s) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1),
-      harmony: /huawei|harmonyos|openharmony|honor|hnbrowser/i.test(s)
-    };
-  }
-
-  function dismissed(){ try{ return localStorage.getItem('pwa_tip_dismissed') === '1'; }catch(e){ return false; } }
-
-  function showBar(){
-    if(bar) return;
-    var isIOS = ua().ios, isHarmony = ua().harmony;
-    var tip = '点右上角「安装」，可把闯关游戏加到桌面，像 App 一样全屏离线使用。';
-    if(deferredPrompt){ tip = '点「安装」，把闯关游戏加到桌面，像 App 一样全屏离线使用。'; }
-    else if(isIOS){ tip = 'iOS：Safari 底部「分享」→「添加到主屏幕」，即可全屏离线使用。'; }
-    else if(isHarmony && !/chrome/i.test(navigator.userAgent)){ tip = '鸿蒙：浏览器右下角「⋯」→「添加到」→「桌面」，即可全屏使用。'; }
-    bar = document.createElement('div');
-    bar.id = 'pwaTip';
-    bar.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:99;display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(20,28,62,.96);border:1px solid rgba(120,150,255,.35);box-shadow:0 8px 28px rgba(0,0,0,.45);max-width:536px;margin:0 auto;font-size:12.5px;line-height:1.5;color:#dbe4ff;';
-    bar.innerHTML = '<span style="flex:1">' + tip + '</span>';
-    var closeBtn = document.createElement('button');
-    closeBtn.textContent = '✕';
-    closeBtn.style.cssText = 'flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.1);font-size:14px;color:#9aa8d8;';
-    closeBtn.setAttribute('aria-label','关闭');
-    closeBtn.addEventListener('click', function(){
-      try{ localStorage.setItem('pwa_tip_dismissed','1'); }catch(e){}
-      bar.remove(); bar = null;
-    });
-    bar.appendChild(closeBtn);
-    if(deferredPrompt){
-      var btn = document.createElement('button');
-      btn.textContent = '安装';
-      btn.style.cssText = 'flex:0 0 auto;padding:8px 16px;border-radius:20px;background:linear-gradient(95deg,#5b8cff,#8f6bff);font-size:13px;font-weight:600;color:#fff;';
-      btn.addEventListener('click', function(){
-        deferredPrompt.prompt();
-        deferredPrompt.userChoice.then(function(){ deferredPrompt = null; btn.remove(); });
+  /* 1) 注册 Service Worker（需 https 或 localhost；file:// 打开时自动跳过） */
+  if('serviceWorker' in navigator && location.protocol !== 'file:'){
+    window.addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').catch(function(err){
+        console.warn('Service Worker 注册失败：', err);
       });
-      bar.insertBefore(btn, closeBtn);
-    }
-    document.body.appendChild(bar);
+    });
   }
 
+  var tip   = document.getElementById('installTip');
+  var tipGo = document.getElementById('itGo');
+  var tipX  = document.getElementById('itClose');
+  var itT   = document.getElementById('itTitle');
+  var itS   = document.getElementById('itSub');
+  if(!tip) return;
+
+  function isStandalone(){
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches)
+        || window.navigator.standalone === true;
+  }
+  function dismissed(){
+    try{ return localStorage.getItem('pwa_tip_dismissed') === '1'; }catch(e){ return false; }
+  }
+  function hideTip(){
+    tip.classList.remove('show');
+    document.body.classList.remove('tip-on');
+  }
+  function showTip(title, sub, showBtn){
+    itT.textContent = title;
+    itS.textContent = sub;
+    tipGo.style.display = showBtn ? '' : 'none';
+    tip.classList.add('show');
+    document.body.classList.add('tip-on');
+  }
+
+  /* 已装到桌面就不再提示 */
+  if(isStandalone()) return;
+
+  var ua = navigator.userAgent || '';
+  var isIOS     = /iPad|iPhone|iPod/.test(ua);
+  var isHuawei  = /HarmonyOS|OpenHarmony|HuaweiBrowser|HMSCore/i.test(ua);
+  var isHonor   = /HONOR|honor|HNR/i.test(ua) && !isHuawei;
+  var isAndroid = /Android/i.test(ua) && !isHuawei;
+
+  var deferredPrompt = null;
+
+  /* 2) Chrome / Edge / 荣耀等安卓浏览器：捕获安装事件，点“添加”直接弹系统安装框 */
   window.addEventListener('beforeinstallprompt', function(e){
     e.preventDefault();
     deferredPrompt = e;
-    if(!dismissed()) showBar();
+    if(dismissed()) return;
+    showTip('把它装到手机桌面', '像 App 一样一键打开，断网也能用', true);
   });
+
   window.addEventListener('appinstalled', function(){
-    if(bar){ bar.remove(); bar = null; }
+    deferredPrompt = null;
+    hideTip();
     try{ localStorage.setItem('pwa_tip_dismissed','1'); }catch(e){}
   });
-  window.addEventListener('load', function(){
-    setTimeout(function(){
-      if(!dismissed() && !window.matchMedia('(display-mode: standalone)').matches) showBar();
-    }, 1200);
-  });
-})();
 
+  tipGo.addEventListener('click', function(){
+    if(!deferredPrompt){
+      showManual();
+      return;
+    }
+    /* 系统安装框不一定弹得出来（部分国产浏览器会静默失败），
+       所以点完 1.6 秒内没拿到 accepted 就当作失败，改给手动指引 */
+    var settled = false;
+    function fail(){
+      if(settled) return;
+      settled = true;
+      deferredPrompt = null;
+      showManual();
+    }
+    try{
+      deferredPrompt.prompt();
+      var p = deferredPrompt.userChoice;
+      if(p && p.then){
+        p.then(function(r){
+          if(settled) return;
+          settled = true;
+          deferredPrompt = null;
+          if(r && r.outcome === 'accepted'){
+            hideTip();
+            try{ localStorage.setItem('pwa_tip_dismissed','1'); }catch(e){}
+          }else{
+            showManual();
+          }
+        }).catch(fail);
+      }
+      setTimeout(fail, 1600);
+    }catch(e){ fail(); }
+  });
+
+  function showManual(){
+    var s;
+    if(isIOS){
+      s = 'Safari 底部「分享」按钮 → 「添加到主屏幕」';
+    }else if(isHuawei){
+      s = '右上角「…」→「添加到桌面」';
+    }else if(isHonor){
+      s = '右上角菜单 →「添加到主屏幕」或「安装应用」';
+    }else{
+      s = '浏览器菜单 →「安装应用」或「添加到主屏幕」';
+    }
+    showTip('这个浏览器不支持一键安装', s, false);
+    setTimeout(hideTip, 15000);
+  }
+
+  tipX.addEventListener('click', function(){
+    hideTip();
+    try{ localStorage.setItem('pwa_tip_dismissed','1'); }catch(e){}
+  });
+
+  /* 3) 不支持安装事件的浏览器（华为/鸿蒙、iOS Safari）：给一次图文指引 */
+  if(dismissed()) return;
+  setTimeout(function(){
+    if(deferredPrompt) return;          /* 安卓支持自动安装时不再重复提示 */
+    if(location.protocol === 'file:'){
+      showTip('已可直接使用', '数据保存在本机；想装到桌面见使用说明', false);
+    }else if(isIOS){
+      showTip('添加到主屏幕', 'Safari 底部「分享」→「添加到主屏幕」', false);
+    }else if(isHuawei){
+      showTip('添加到桌面', '右上角「…」→「添加到桌面」即可', false);
+    }else{
+      showTip('添加到桌面', '浏览器菜单里找「添加到主屏幕」', false);
+    }
+    setTimeout(hideTip, 12000);
+  }, 3500);
+})();
 </script>
 </body>
 </html>
